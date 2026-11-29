@@ -1,182 +1,182 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lunyxzz — Roblox QA: 3 years of technical and gameplay testing, QA Manager and QA Lead roles, 11B+ visits across QA and contributed projects.">
-    <title>Lunyxzz | Portfolio</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://lunyxzz.pages.dev/">
-    <meta property="og:title" content="Lunyxzz — Roblox QA">
-    <meta property="og:description" content="3 years of technical and gameplay testing on Roblox, QA Manager and QA Lead roles, 11B+ visits across QA and contributed projects.">
-    <meta property="og:image" content="https://lunyxzz.pages.dev/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#08132b">
-    <link rel="preconnect" href="https://tr.rbxcdn.com" crossorigin>
-    <link rel="preload" href="./hero-bg-harmonized.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="./styles/variables.css">
-    <link rel="stylesheet" href="./styles/reset.css">
-    <link rel="stylesheet" href="./styles/base.css">
-    <link rel="stylesheet" href="./styles/layout.css">
-    <link rel="stylesheet" href="./styles/components.css">
-    <link rel="stylesheet" href="./styles/sections.css">
-    <link rel="stylesheet" href="./styles/animations.css">
-    <link rel="stylesheet" href="./styles/responsive.css">
-    <link rel="stylesheet" href="./styles/transition.css">
-    <link rel="stylesheet" href="./styles/project-gallery.css">
-    <link rel="stylesheet" href="./styles/atmosphere.css">
-    <link rel="modulepreload" href="./src/app.js">
-    <script src="./src/loader.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lunyxzz — Roblox developer, UI designer and Luau scripter. Explore interface design and Roblox gameplay systems.">
+  <meta name="theme-color" content="#100709">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lunyxzz.pages.dev/">
+  <meta property="og:title" content="Lunyxzz — Roblox Developer">
+  <meta property="og:description" content="Roblox UI design, interface implementation and Luau scripting.">
+  <meta property="og:image" content="https://lunyxzz.pages.dev/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Lunyxzz — Roblox Developer</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="./styles/redesign.css?v=8">
+  <script type="module" src="./src/app.js?v=7"></script>
 </head>
 <body>
-<a class="skip-link" href="#mainContent" data-ru="К содержимому" data-en="Skip to content">К содержимому</a>
+  <a class="skip-link" href="#work">Skip to work</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Lunyxzz, back to top">Lunyxzz.</a>
+    <nav aria-label="Primary navigation">
+      <a href="#work">Work</a><a href="#scripting">Scripting</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<nav class="navbar" aria-label="Основная навигация" data-aria-ru="Основная навигация" data-aria-en="Primary navigation">
-    <div class="logo">LUNYXZZ</div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Открыть меню" data-aria-ru="Открыть меню" data-aria-en="Open menu">☰</button>
-    <ul class="nav-links" id="main-navigation">
-        <li><a href="#about" data-ru="Обо мне" data-en="About">Обо мне</a></li>
-        <li><a href="#skills" data-ru="Навыки" data-en="Skills">Навыки</a></li>
-        <li><a href="#qa" data-ru="QA Experience" data-en="QA Experience">QA Experience</a></li>
-        <li><a href="#contribution" data-ru="Вклад в проекты" data-en="Contribution">Вклад в проекты</a></li>
-        <li><a href="#community" data-ru="Сообщество и модерация" data-en="Community &amp; Moderation">Сообщество и модерация</a></li>
-        <li><a href="#studios" data-ru="Игровые студии" data-en="Game Studios">Игровые студии</a></li>
-        <li><a href="#contacts" data-ru="Контакты" data-en="Contact">Контакты</a></li>
-    </ul>
-    <div class="lang-switch">
-        <button id="ruBtn" class="active" type="button" aria-label="Переключить на русский" data-aria-ru="Переключить на русский" data-aria-en="Switch to Russian">RU</button>
-        <button id="enBtn" type="button" aria-label="Переключить на английский" data-aria-ru="Переключить на английский" data-aria-en="Switch to English">EN</button>
-    </div>
-</nav>
-
-<header id="home" class="hero">
-    <div class="hero-text reveal" id="heroContent">
-        <p class="availability-status"><span aria-hidden="true"></span><span>Открыт к сотрудничеству</span></p>
-        <p class="label">SECURITY · QA · ROBLOX DEVELOPMENT</p>
-        <h1>Привет, я <span>Lunyxzz</span>.</h1>
-        <h2>3 года в Roblox QA: техническое тестирование, геймплей и руководство командами</h2>
-        <p class="description">Занимаюсь техническим QA в Roblox: проверяю клиент-серверное поведение, мультиплеер и исправления. За три года был QA Manager, QA Lead и Lead Tester. Также разрабатываю игры и изучаю кибербезопасность.</p>
-        <div class="hero-reach" id="heroReach"><span class="hero-reach-label">Охват QA и вклада в проекты</span><span class="hero-reach-stats"><span class="hero-reach-stat"><strong data-reach="projects">14</strong><small data-reach-label="projects">проектов</small></span><span class="hero-reach-divider" aria-hidden="true"></span><span class="hero-reach-stat"><strong data-reach="visits">11 млрд+</strong><small data-reach-label="visits">визитов</small></span></span></div>
-        <div class="buttons"><a href="#qa" class="btn primary">Посмотреть работы</a><a href="#contacts" class="btn secondary">Связаться</a></div>
-        <div class="socials"><button class="social-link copy-discord" type="button"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.54 5.34A16.8 16.8 0 0 0 15.44 4l-.5 1.02a15.4 15.4 0 0 0-5.88 0L8.56 4a16.8 16.8 0 0 0-4.1 1.34C1.86 9.2 1.16 12.96 1.5 16.66A16.5 16.5 0 0 0 6.53 19.2l1.22-1.66a10.7 10.7 0 0 1-1.92-.92l.47-.36c3.7 1.72 7.72 1.72 11.4 0l.48.36c-.62.36-1.26.67-1.93.92l1.22 1.66a16.5 16.5 0 0 0 5.03-2.54c.4-4.29-.68-8.02-2.96-11.32ZM8.62 14.55c-1.12 0-2.04-1.03-2.04-2.3 0-1.26.9-2.3 2.04-2.3 1.15 0 2.06 1.04 2.04 2.3 0 1.27-.9 2.3-2.04 2.3Zm6.76 0c-1.12 0-2.04-1.03-2.04-2.3 0-1.26.9-2.3 2.04-2.3 1.15 0 2.06 1.04 2.04 2.3 0 1.27-.89 2.3-2.04 2.3Z"/></svg><span>Discord: scyfchik</span></button><a href="https://github.com/scyfchik" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>GitHub: scyfchik</span></a></div>
-    </div>
-</header>
-
-<main id="mainContent">
-    <section id="about" class="section about reveal">
-        <h2 data-ru="Обо мне" data-en="About Me">Обо мне</h2>
-        <p class="section-intro" data-ru="Три года в QA на Roblox, включая руководство командами. Параллельно изучаю кибербезопасность и разрабатываю на Roblox." data-en="Three years of Roblox QA, including leading teams. Alongside that I study cybersecurity and build on Roblox.">Три года в QA на Roblox, включая руководство командами. Параллельно изучаю кибербезопасность и разрабатываю на Roblox.</p>
-        <div class="about-grid"><div class="about-text about-blocks" id="aboutBlocks">
-            <article><h3>QA &amp; Testing</h3><p>3 года практики в Roblox QA, включая роли QA Manager, QA Lead и Lead Tester. Gameplay, UI/UX, progression, баланс и подробные bug reports.</p></article>
-            <article><h3>Technical QA</h3><p>Воспроизведение дефектов, клиент-серверная логика, регрессия, мультиплеер, тестирование эксплойтов и античита.</p></article>
-            <article><h3>Cybersecurity</h3><p>Знаю основы Windows, Linux и сетевых протоколов. Изучаю мониторинг, анализ трафика, Blue Team / SOC, DFIR и OSINT.</p></article>
-            <article><h3>Roblox Development</h3><p>Разрабатываю игровые системы, UI, серверную логику и прототипы на Luau с использованием Roblox Studio и Rojo.</p></article>
-            <article><h3>Сейчас изучаю</h3><p>Reverse engineering, инструменты безопасности и Python-скриптинг.</p></article>
-        </div></div>
-    </section>
-
-    <section id="skills" class="section reveal">
-        <h2 data-ru="Навыки" data-en="Skills">Навыки</h2>
-        <div class="skills-groups" id="skillsGroups">
-            <article class="skill-group"><h3>Security &amp; IT</h3><div class="tags"><span>Компьютерные системы и Windows</span><span>Linux</span><span>Сети и протоколы</span><span>OSINT</span><span>Blue Team / SOC</span><span>DFIR</span><span>Мониторинг безопасности</span><span>Анализ сетевого трафика</span><span>Python-скриптинг</span><span>Инструменты безопасности</span><span>Reverse engineering — изучаю</span><span>Docker</span></div></article>
-            <article class="skill-group"><h3>Development</h3><div class="tags"><span>Python</span><span>C</span><span>Luau</span><span>Roblox Studio</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>C#</span><span>Node.js</span></div></article>
-            <article class="skill-group"><h3>QA &amp; Analysis</h3><div class="tags"><span>Functional Testing</span><span>Exploratory Testing</span><span>Gameplay Testing</span><span>UI/UX Testing</span><span>Regression Testing</span><span>Bug Reporting</span><span>Player Experience Analysis</span><span>Balance Feedback</span><span>Cross-device Testing</span><span>Exploit Testing</span><span>Anti-cheat Testing</span><span>Client-Server Testing</span><span>Multiplayer Testing</span></div></article>
-            <article class="skill-group"><h3>Tools &amp; Workflow</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Rider</span><span>Rojo</span><span>PowerShell</span><span>Moon Animator</span><span>MonoAnimator</span><span>MongoDB</span><span>FFmpeg</span><span>MediaWiki</span></div></article>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="flower-fallback" id="flowerFallback" aria-hidden="true"></div>
+        <canvas id="flowerField" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <h1 id="hero-title">Lunyxzz.</h1>
+          <p>UI Designer <span aria-hidden="true">·</span> Luau Scripter <span aria-hidden="true">·</span> Roblox Developer</p>
+          <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
         </div>
+      </div>
     </section>
 
-    <section id="qa" class="section reveal">
-        <h2>QA Experience</h2>
-        <div class="qa-layout" id="qaGrid">
-            <div class="cards qa-featured">
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/137826330724902/Scary-Shawarma-Kiosk-the-ANOMALY" target="_blank" rel="noopener noreferrer" data-place-id="137826330724902"><img src="https://tr.rbxcdn.com/180DAY-2fc0830a209194be781df4211a84f824/512/512/Image/Png/noFilter" alt="Scary Shawarma Kiosk" loading="lazy"><div class="project-heading"><h3>Scary Shawarma Kiosk</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Проверял последовательности игровых событий и интерфейсы. Находил воспроизводимые дефекты, записывал шаги и повторно проходил сценарии после исправлений.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/14044547200/untitled-tag-game" target="_blank" rel="noopener noreferrer" data-place-id="14044547200"><img src="https://tr.rbxcdn.com/180DAY-12a5821b18edd76cba9d1955a8d8858a/512/512/Image/Png/noFilter" alt="untitled tag game" loading="lazy"><div class="project-heading"><h3>untitled tag game</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Тестировал передвижение, parkour-механики, карты и UI/UX. Воспроизводил проблемы взаимодействия, описывал их и проверял исправления.</p><div class="testing-types"><span>Movement</span><span>Parkour</span><span>Maps</span><span>UI/UX</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/114234929420007/BloxStrike" target="_blank" rel="noopener noreferrer" data-place-id="114234929420007"><img src="https://tr.rbxcdn.com/180DAY-9848282ed9e744dcd0f62953fde267d0/512/512/Image/Png/noFilter" alt="BloxStrike" loading="lazy"><div class="project-heading"><h3>BloxStrike</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Тестировал оружие, ход раундов и баланс BloxStrike. Воспроизводил баги, оформлял отчёты и проверял исправления.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Weapons</span><span>Balance</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/96168869671905/ROB-IT" target="_blank" rel="noopener noreferrer" data-place-id="96168869671905"><img src="https://tr.rbxcdn.com/180DAY-6199079e0cf5230afed2e99f84d37a88/512/512/Image/Png/noFilter" alt="ROB IT" loading="lazy"><div class="project-heading"><h3>ROB IT</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Проверял основные сценарии ROB IT и пограничные случаи. Воспроизводил дефекты, сравнивал ожидаемый и фактический результат, затем тестировал исправления.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/132352755769957/Asylum-Life" target="_blank" rel="noopener noreferrer" data-place-id="132352755769957"><img src="https://tr.rbxcdn.com/180DAY-28d1045c1936bb98dc5afb4a79ff3359/512/512/Image/Png/noFilter" alt="Asylum Life" loading="lazy"><div class="project-heading"><h3>Asylum Life</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Тестировал игровые ситуации, взаимодействия и UI/UX. Воспроизводил ошибки в контролируемых условиях, оформлял отчёты и подтверждал исправления.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-                <a class="card project-card qa-card" href="https://www.roblox.com/games/98626216952426" target="_blank" rel="noopener noreferrer" data-place-id="98626216952426"><img src="https://tr.rbxcdn.com/180DAY-4e9851271e4566357e442695cf5f4b30/512/512/Image/Png/noFilter" alt="Naramo Nuclear Plant" loading="lazy"><div class="project-heading"><h3>Naramo Nuclear Plant</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Тестирую фичи и обновления по заданиям команды Naramo Nuclear Plant. Воспроизвожу дефекты на бета-версии через внутриигровые debug tools, оформляю отчёты и проверяю исправления.</p><div class="testing-types"><span>Assignment Testing</span><span>Systems</span><span>Bug Reporting</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
+    <div class="page-shell">
+      <section class="section reveal" id="work" aria-labelledby="work-title">
+        <div class="section-heading"><h2 id="work-title">UI Design</h2><p>Roblox interfaces, from concept in Figma to implementation in Studio.</p></div>
+        <div class="work-grid ui-grid">
+          <article class="work-card reveal-item gallery-card" id="horror-ui" data-gallery="horror-ui">
+            <div class="work-media gallery-preview">
+              <img class="gallery-slide is-active" src="./assets/showcase/horror-ui/preview-1.webp" alt="Horror UI Kit — component collection" width="960" height="540" loading="lazy" decoding="async">
+              <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
+              <button class="preview-pause" type="button" aria-label="Pause Horror UI Kit slideshow" hidden>Ⅱ</button>
             </div>
-            <h3 class="qa-subheading">Другие проекты</h3>
-            <div class="qa-compact">
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/75519253084635/The-Apocalypse" target="_blank" rel="noopener noreferrer" data-place-id="75519253084635"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-14362d76e31423d1afcfd770c8183e65/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>The Apocalypse</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Проверял основной gameplay и нестандартные действия игроков. Воспроизводил ошибки, записывал шаги и проводил регрессию исправленных сценариев.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/113217312262185/SCP-retroBreach" target="_blank" rel="noopener noreferrer" data-place-id="113217312262185"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-2a0c51785962a0c5448beaa06c2c961f/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>SCP retroBreach</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Тестировал механики и интерфейсы после обновлений. Воспроизводил баги, фиксировал условия появления и проверял регрессию.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/111600158364583/One-Shot" target="_blank" rel="noopener noreferrer" data-place-id="111600158364583"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-3a0da61195dabac2cf7eb126f5e445a7/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>One Shot</h3><span aria-hidden="true">↗</span></div><p class="project-role is-lead">QA Lead</p><p class="project-description">Руководил QA-командой One Shot: распределял задачи, координировал тестирование контента и определял приоритет критичных дефектов. Проверял исправления перед выпуском.</p><div class="testing-types"><span>Game Testing</span><span>Quality Assurance</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/90738171169572/Anime-Tactical-Simulator" target="_blank" rel="noopener noreferrer" data-place-id="90738171169572"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-979fad85f8a3c3eb7d2e009e29af0c76/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>Anime Tactical Simulator</h3><span aria-hidden="true">↗</span></div><p class="project-role">QA Tester</p><p class="project-description">Проверял прогресс, взаимодействие механик и интерфейсы. Воспроизводил ошибки, добавлял контекст в отчёты и проводил регрессию обновлений.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/139865377555754/Soul-Arena" target="_blank" rel="noopener noreferrer" data-place-id="139865377555754"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-dfb90bae47e574c5b068b86e065acb7a/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>Soul Arena</h3><span aria-hidden="true">↗</span></div><p class="project-role is-lead">Lead Tester</p><p class="project-description">Координирую тестирование Soul Arena перед обновлениями. Воспроизвожу дефекты, уточняю bug reports и контролирую регрессию после исправлений.</p><div class="testing-types"><span>Gameplay</span><span>Bug Reporting</span><span>Regression</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/11351530953/Liminal-Space-v1-41b" target="_blank" rel="noopener noreferrer" data-place-id="11351530953"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-cba1ad4006b25529cb86e5fdb24e0a31/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>Liminal Space</h3><span aria-hidden="true">↗</span></div><p class="project-role is-lead">QA Lead</p><p class="project-description">Руководил QA-командой Liminal Space. Координировал проверку механик и обновлений, определял приоритет проблем и контролировал исправления.</p><div class="testing-types"><span>Gameplay</span><span>UI/UX</span><span>Bug Reporting</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
-                <a class="card qa-card qa-compact-card" href="https://www.roblox.com/games/97338430569826/What-time-is-it-Mr-deer" target="_blank" rel="noopener noreferrer" data-place-id="97338430569826"><img class="qa-compact-thumb" src="https://tr.rbxcdn.com/180DAY-26d01e5427d1bb7aa80fea62cfa44c25/512/512/Image/Png/noFilter" alt="" loading="lazy"><div class="qa-compact-body"><div class="project-heading"><h3>What time is it, Mr. Deer?</h3><span aria-hidden="true">↗</span></div><p class="project-role is-lead">QA Manager</p><p class="project-description">Руковожу командой из 50 QA-тестеров. Распределяю приоритетные задачи, координирую проверки обновлений и слежу за повторным тестированием исправлений.</p><div class="testing-types"><span>QA Management</span><span>Update Testing</span><span>Regression</span></div><p class="qa-compact-meta stats-unavailable">Статистика загружается...</p></div></a>
+            <div class="work-info"><p class="work-tags">Figma</p><h3>Horror UI Kit</h3><p>Textured buttons, panels and player cards for an atmospheric horror interface.</p><button class="gallery-open" type="button" hidden>View collection <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-card reveal-item gallery-card" id="simulator-ui" data-gallery="simulator-ui">
+            <div class="work-media gallery-preview">
+              <img class="gallery-slide is-active" src="./assets/showcase/simulator-ui/preview-1.webp" alt="Simulator UI Kit — component collection" width="960" height="540" loading="lazy" decoding="async">
+              <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
+              <button class="preview-pause" type="button" aria-label="Pause Simulator UI Kit slideshow" hidden>Ⅱ</button>
             </div>
+            <div class="work-info"><p class="work-tags">Figma</p><h3>Simulator UI Kit</h3><p>Colorful buttons, status indicators and reusable components for simulator gameplay.</p><button class="gallery-open" type="button" hidden>View collection <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-card reveal-item gallery-card" id="game-hud" data-gallery="game-hud">
+            <div class="work-media gallery-preview">
+              <img class="gallery-slide is-active" src="./assets/showcase/game-hud/round-timer-1.webp" alt="In-game HUD — recorded interface preview" width="960" height="540" loading="lazy" decoding="async">
+              <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
+              <button class="preview-pause" type="button" aria-label="Pause In-game HUD slideshow" hidden>Ⅱ</button>
+            </div>
+            <div class="work-info"><p class="work-tags">Roblox Studio</p><h3>In-game HUD</h3><p>Round timer and a player HUD component, demonstrated in Roblox Studio.</p><button class="gallery-open" type="button" hidden>Watch demos <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-card reveal-item gallery-card" id="ui-motion" data-gallery="ui-motion">
+            <div class="work-media gallery-preview">
+              <img class="gallery-slide is-active" src="./assets/showcase/ui-motion/settings-1.webp" alt="UI Animations — recorded interface preview" width="960" height="540" loading="lazy" decoding="async">
+              <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
+              <button class="preview-pause" type="button" aria-label="Pause UI Animations slideshow" hidden>Ⅱ</button>
+            </div>
+            <div class="work-info"><p class="work-tags">Roblox Studio · Luau</p><h3>UI Animations</h3><p>Main menu interactions and settings controls with animated component states.</p><button class="gallery-open" type="button" hidden>Watch demos <span aria-hidden="true">↗</span></button></div>
+          </article>
         </div>
-    </section>
-
-    <section id="contribution" class="section reveal">
-        <h2 data-ru="Вклад в проекты" data-en="Contribution">Вклад в проекты</h2>
-        <p class="section-intro" data-ru="Тестирование, обратная связь и анализ вне официальных команд проектов." data-en="Testing, feedback and analysis outside official project teams.">Тестирование, обратная связь и анализ вне официальных команд проектов.</p>
-        <div class="cards project-grid" id="contributionGrid">
-            <article class="card project-card qa-card studios-card contribution-card">
-                <img src="https://tr.rbxcdn.com/180DAY-4091747afd807e31c643fac0b3ad3448/512/512/Image/Png/noFilter" alt="Catalog Avatar Creator" loading="lazy">
-                <h3>Catalog Avatar Creator</h3>
-                <p class="project-role">QA Contributor</p>
-                <p class="project-description">Вклад через тестирование, обратную связь и анализ Roblox-проекта с миллиардами посещений.</p>
-                <div class="testing-types"><span>Тестирование</span><span>Обратная связь</span><span>Анализ</span></div>
-                <p class="stats-updated">Roblox · Avatar Experience</p>
-                <div class="roblox-stats">
-                    <div class="stat-pill"><span class="stat-value">—</span><span class="stat-label">Онлайн</span></div>
-                    <div class="stat-pill"><span class="stat-value">—</span><span class="stat-label">Визиты</span></div>
-                </div>
-                <div class="stats-updated">Данные Roblox API недоступны без JavaScript</div>
-                <a class="studio-group-link" href="https://www.roblox.com/games/7041939546/Catalog-Avatar-Creator" target="_blank" rel="noopener noreferrer">Открыть проект</a>
-            </article>
+      </section>
+      <section class="section reveal" id="scripting" aria-labelledby="scripting-title">
+        <div class="section-heading"><h2 id="scripting-title">Luau Scripting</h2><p>Standalone modules adapted from The Last Shift. Experimental releases; Studio validation is pending.</p></div>
+        <div class="work-grid code-grid repository-grid">
+          <article class="work-card repo-card reveal-item" id="dynamic-doors">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Motion / animation</p><h3>Dynamic Doors</h3><p>Proximity-driven hinged and sliding doors with spring-based motion.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-dynamic-doors" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Doors on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="arcade-system">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Gameplay / server</p><h3>Arcade Simulation</h3><p>Four arcade simulation cores with input, scoring and collision logic.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-arcade-system" target="_blank" rel="noopener noreferrer" aria-label="View Arcade Simulation on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="dynamic-environment">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Lighting / client</p><h3>Dynamic Environment</h3><p>Weather effects, local lighting presets and atmospheric transitions.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-dynamic-environment" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Environment on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="traversal-system">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Movement / geometry</p><h3>Traversal Helpers</h3><p>Vault and crawl endpoint selection, clearance checks and motion sampling.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-traversal-system" target="_blank" rel="noopener noreferrer" aria-label="View Traversal Helpers on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="map-voting">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Gameplay / server</p><h3>Map Voting</h3><p>Vote-state module with configurable options and tie handling.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-map-voting" target="_blank" rel="noopener noreferrer" aria-label="View Map Voting on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="title-effects">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Procedural animation</p><h3>Title Effects</h3><p>Animated wire tesseract effects for player titles.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-title-effects" target="_blank" rel="noopener noreferrer" aria-label="View Title Effects on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="asset-preloader">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Assets / loading</p><h3>Asset Preloader</h3><p>Batched asset preloading, progress tracking and retries.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-asset-preloader" target="_blank" rel="noopener noreferrer" aria-label="View Asset Preloader on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="scribble">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Procedural UI</p><h3>Scribble</h3><p>Noise-driven hand-drawn outline animation.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-scribble" target="_blank" rel="noopener noreferrer" aria-label="View Scribble on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="work-card repo-card reveal-item" id="responsive-scaling">
+            <div class="repo-top"><span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span class="repo-language"><span aria-hidden="true"></span>Luau</span></div>
+            <div class="work-info"><p class="work-tags">Client / layout</p><h3>Responsive Scaling</h3><p>Viewport-aware UI scaling and compact layout states.</p></div>
+            <a class="repo-link" href="https://github.com/scyfchik/roblox-responsive-scaling" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Scaling on GitHub">View source <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
-    </section>
-
-    <section id="community" class="section reveal">
-        <h2 data-ru="Сообщество и модерация" data-en="Community &amp; Moderation">Сообщество и модерация</h2>
-        <div class="cards project-grid qa-grid" id="communityGrid">
-            <a class="card project-card qa-card community-card" href="https://www.roblox.com/games/132352755769957/Asylum-Life" target="_blank" rel="noopener noreferrer" data-place-id="132352755769957"><div class="project-placeholder" aria-hidden="true"><strong>AL</strong><small>ROBLOX COMMUNITY</small></div><div class="project-heading"><h3>Asylum Life</h3><span aria-hidden="true">↗</span></div><p class="project-role">Community Affairs</p><p class="project-description">Работаю с обращениями игроков, собираю обратную связь и помогаю поддерживать порядок в сообществе Asylum Life.</p><div class="testing-types"><span>Community &amp; Moderation</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
-            <a class="card project-card qa-card community-card" href="https://www.roblox.com/games/17516596118/Hypershot" target="_blank" rel="noopener noreferrer" data-place-id="17516596118"><div class="project-placeholder" aria-hidden="true"><strong>HS</strong><small>ROBLOX MODERATION</small></div><div class="project-heading"><h3>Hypershot</h3><span aria-hidden="true">↗</span></div><p class="project-role">Moderator</p><p class="project-description">Модерировал сообщество Hypershot, разбирал обращения игроков и следил за соблюдением правил.</p><div class="testing-types"><span>Community &amp; Moderation</span></div><div class="roblox-stats" aria-label="Roblox statistics"><div class="stat-pill"><span class="stat-value" data-stat="playing">—</span><span class="stat-label">Онлайн</span></div><div class="stat-pill"><span class="stat-value" data-stat="visits">—</span><span class="stat-label">Визиты</span></div></div><div class="stats-updated">Статистика загружается...</div></a>
+        <p class="repo-note">Adapted from TLS with AI-assisted refactoring. Gameplay demonstrations will be added separately.</p>
+        <a class="text-link" href="https://github.com/scyfchik?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="section services reveal" id="services" aria-labelledby="services-title">
+        <div class="section-heading"><h2 id="services-title">What I do</h2><p>Design and development for Roblox experiences.</p></div>
+        <div class="service-list">
+          <article><h3>UI Design</h3><p>Figma layouts, reusable components and visual systems.</p></article>
+          <article><h3>Studio Implementation</h3><p>Responsive layouts, interface animations and interactive elements.</p></article>
+          <article><h3>Luau Scripting</h3><p>Gameplay systems, mechanics and UI functionality.</p></article>
         </div>
-    </section>
-
-    <section id="studios" class="section reveal">
-        <h2 data-ru="Игровые студии" data-en="Game Studios">Игровые студии</h2>
-        <div class="cards small-grid" id="studiosGrid" aria-live="polite">
-            <article class="card studios-card own-studio"><p class="project-role">Моя студия</p><h3>Shwarma Studios</h3><p>Студия разработки Roblox-игр</p><p class="studio-role">Разработка и организация проекта</p><p class="studio-contribution">Shwarma Studios разрабатывает игры в Roblox. Сейчас команда работает над The Last Shift: асимметричным хоррором с временной петлёй и альтернативными реальностями.</p><a class="studio-group-link" href="https://www.roblox.com/communities/35959289/Shwarma-Studios" target="_blank" rel="noopener noreferrer">Открыть группу</a></article>
-            <div class="card studios-card" data-type="studio" data-studio="per-games"><div class="studio-heading"><h3>Per Games</h3><a class="studio-group-link" href="https://www.roblox.com/communities/5664878/Per-Games#!/about" target="_blank" rel="noopener noreferrer">Открыть группу</a></div><p class="studio-role">QA Tester, Support Specialist</p><div class="studio-games"><h4>Игры студии</h4><p class="stats-updated stats-unavailable">Статистика временно недоступна</p></div></div>
-            <div class="card studios-card" data-type="studio" data-studio="habit-games"><div class="studio-heading"><h3>Habit Games!</h3><a class="studio-group-link" href="https://www.roblox.com/communities/12860813/Habit-Games#!/about" target="_blank" rel="noopener noreferrer">Открыть группу</a></div><p class="studio-role">QA Tester</p><div class="studio-games"><h4>Игры студии</h4><p class="stats-updated stats-unavailable">Статистика временно недоступна</p></div></div>
+      </section>
+      <section class="section about reveal" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><h2 id="about-title">About me</h2></div>
+        <div class="about-copy"><p>I'm Lunyxzz, a Roblox developer focused on UI design and Luau scripting. I design interfaces in Figma, build them in Roblox Studio and work on gameplay systems.</p><p>My background in technical QA also helps me approach development with attention to functionality and usability. I'm open to commissions and long-term collaboration.</p></div>
+      </section>
+      <section class="section experience reveal" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading"><h2 id="experience-title">QA &amp; community</h2><p>Previous contributions and roles across Roblox experiences.</p></div>
+        <div class="experience-grid">
+          <a class="experience-row" href="https://www.roblox.com/games/7041939546/Catalog-Avatar-Creator" target="_blank" rel="noopener noreferrer"><span><strong>Catalog Avatar Creator</strong><small>QA Contributor</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/17516596118/Hypershot" target="_blank" rel="noopener noreferrer"><span><strong>HyperShot</strong><small>Moderator</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/137826330724902/Scary-Shawarma-Kiosk-the-ANOMALY" target="_blank" rel="noopener noreferrer"><span><strong>Scary Shawarma Kiosk</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/14044547200/untitled-tag-game" target="_blank" rel="noopener noreferrer"><span><strong>untitled tag game</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/114234929420007/BloxStrike" target="_blank" rel="noopener noreferrer"><span><strong>BloxStrike</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/132352755769957/Asylum-Life" target="_blank" rel="noopener noreferrer"><span><strong>Asylum Life</strong><small>QA Tester · Former Community Affairs</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/111600158364583/One-Shot" target="_blank" rel="noopener noreferrer"><span><strong>One Shot</strong><small>QA Lead</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/98626216952426" target="_blank" rel="noopener noreferrer"><span><strong>Naramo Nuclear Plant</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/96168869671905/ROB-IT" target="_blank" rel="noopener noreferrer"><span><strong>ROB IT</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="experience-row" href="https://www.roblox.com/games/75519253084635/The-Apocalypse" target="_blank" rel="noopener noreferrer"><span><strong>The Apocalypse</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
-    </section>
+      </section>
 
-
-    <section id="featuredProject" class="section featured-project-section" aria-label="The Last Shift">
-        <article class="development-project"><p class="featured-eyebrow">ОСНОВНОЙ ИГРОВОЙ ПРОЕКТ</p><h2>THE LAST SHIFT</h2><p>Асимметричный хоррор в Roblox. Shwarma Studios · В разработке.</p><p>The Last Shift, ранее Pizza Guy&apos;s Time, использует временную петлю и альтернативные реальности. Раунды меняют локации, условия и угрозы.</p></article>
-    </section>
-
-    <section id="experience" class="section reveal">
-        <h2 data-ru="Опыт" data-en="Experience">Опыт</h2>
-        <div class="experience-grid" id="experienceGrid">
-            <div class="experience-card"><h3>Quality Assurance &amp; Testing</h3><p>3 года тестирую Roblox-игры. Как QA Manager, QA Lead и Lead Tester распределял задачи, определял приоритет дефектов и контролировал повторные проверки.</p><ul><li>Gameplay и UI/UX testing</li><li>Bug reports</li><li>Руководство QA-командой</li><li>Balance feedback</li><li>Player experience analysis</li></ul></div>
-            <div class="experience-card"><h3>Technical QA</h3><p>Технические проверки: стабильно воспроизвожу дефекты, проверяю поведение клиента и сервера, мультиплеерные сценарии и устойчивость игры к эксплойтам.</p><ul><li>Воспроизведение дефектов</li><li>Client-server testing</li><li>Regression testing</li><li>Multiplayer testing</li><li>Exploit &amp; anti-cheat testing</li></ul></div>
-            <div class="experience-card"><h3>Cybersecurity Learning</h3><p>Изучаю мониторинг безопасности и сетевой трафик на базе знаний Windows, Linux и сетей. Основные направления: Blue Team / SOC, DFIR, OSINT и security tools.</p><ul><li>Системы и сетевые протоколы</li><li>Python-скриптинг</li><li>Мониторинг и анализ трафика</li><li>Blue Team / SOC · DFIR · OSINT</li><li>Reverse engineering, изучаю</li></ul></div>
-            <div class="experience-card"><h3>Roblox Development</h3><p>Разрабатываю игровые системы, интерфейсы и клиент-серверную логику в Roblox. Использую Luau, Roblox Studio и Rojo для прототипирования и отладки.</p><ul><li>Roblox Studio</li><li>Luau</li><li>Rojo</li><li>Игровые системы и UI</li><li>Клиент-серверная логика</li><li>Отладка и прототипирование</li></ul></div>
-            <div class="experience-card"><h3>Community &amp; Documentation</h3><p>Работаю над Roblox Asylum Life Wiki и community-документацией, структурируя информацию для игроков и участников проекта.</p><ul><li>Roblox Asylum Life Wiki</li><li>Структурирование информации</li><li>Community-документация</li></ul></div>
-            <div class="experience-card"><h3>Web Tools</h3><p>Внутренние инструменты и боты для команд.</p><div class="experience-project"><h4>NSAP Creator Manager</h4><p>Внутренний web-инструмент для управления авторами, обработки и проверки контента.</p><span class="experience-stack">HTML · CSS · JavaScript · API · RU / EN</span></div><div class="experience-project"><h4>PizzaBot</h4><p>Discord-бот для The Last Shift (ранее Pizza Guy's Time): аналитика и внутренние процессы команды.</p><span class="experience-stack">Node.js · MongoDB</span></div></div>
+      <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Have a project?</h2><p>Open to UI commissions and long-term development opportunities.</p>
+        <div class="contact-actions">
+          <button class="contact-button primary" id="discordButton" type="button" data-value="scyfchik" aria-describedby="discordStatus">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A16.8 16.8 0 0 0 15.4 4l-.5 1a15.4 15.4 0 0 0-5.8 0L8.6 4a16.8 16.8 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.7A16.5 16.5 0 0 0 6.5 19l1.2-1.6a10.7 10.7 0 0 1-1.9-.9l.5-.4c3.7 1.7 7.7 1.7 11.4 0l.5.4c-.6.4-1.3.7-1.9.9l1.2 1.6a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-3-11.3ZM8.6 14.6c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2.1 1 2 2.3c0 1.3-.9 2.3-2 2.3Zm6.8 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2.1 1 2 2.3c0 1.3-.9 2.3-2 2.3Z"/></svg><span>Discord</span>
+          </button>
+          <a class="contact-button" href="https://github.com/scyfchik" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a10.9 10.9 0 0 1 5.7 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3 .7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg><span>GitHub</span>
+          </a>
         </div>
-    </section>
-
-    <section id="contacts" class="section reveal">
-        <h2 data-ru="Контакты" data-en="Contact">Контакты</h2>
-        <div class="contact-grid compact-contacts" id="contactsGrid">
-            <button class="contact-card copy-discord" type="button"><h3>Discord</h3><p>scyfchik · копировать</p></button>
-            <a class="contact-card" href="https://github.com/scyfchik" target="_blank" rel="noopener noreferrer"><h3>GitHub</h3><p>github.com/scyfchik</p></a>
-        </div>
-    </section>
-</main>
-
-<footer class="footer"><p>© <span id="currentYear">2026</span> Lunyxzz · Built with HTML, CSS & JavaScript</p></footer>
-<div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+        <span class="sr-only" id="discordStatus" role="status" aria-live="polite"></span>
+      </section>
+    </div>
+  </main>
+  <dialog class="showcase-dialog" id="showcaseDialog" aria-labelledby="galleryTitle">
+    <div class="gallery-header"><div><h2 id="galleryTitle"></h2><p id="galleryDescription"></p></div><button class="gallery-close" type="button" aria-label="Close gallery">×</button></div>
+    <div class="gallery-stage"><button class="gallery-prev" type="button" aria-label="Previous item">‹</button><div class="gallery-media"><img id="galleryImage" alt=""><video id="galleryVideo" controls playsinline preload="metadata" hidden></video></div><button class="gallery-next" type="button" aria-label="Next item">›</button></div>
+    <div class="gallery-caption"><span id="galleryLabel"></span><span id="galleryCount" aria-live="polite"></span></div>
+    <div class="gallery-thumbs" aria-label="Gallery items"></div>
+  </dialog>
+  <footer><span>© <span id="currentYear"></span> Lunyxzz.</span></footer>
 </body>
 </html>

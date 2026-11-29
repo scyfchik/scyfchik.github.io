@@ -1,0 +1,97 @@
+const base = './assets/showcase/';
+const galleries = {
+  'horror-ui': {
+    title: 'Horror UI Kit', description: 'The Last Shift · Interface component design in Figma.',
+    items: [['window','Textured window'],['button','Decorated button'],['back','Back button'],['close','Square button'],['profile','Profile strip'],['player','Match player card'],['gold','Gold button']]
+  },
+  'simulator-ui': {
+    title: 'Simulator UI Kit', description: 'Hide the Mess · Stylized interface components in Figma.',
+    items: [['price','Price button'],['square','Square button'],['progress','Progress fill'],['slot','Item slot'],['counter','Counter'],['currency','Currency panel'],['streak','Streak badge']]
+  },
+  'game-hud': {
+    title: 'In-game HUD', description: 'The Last Shift · Recorded Roblox Studio interface demonstrations.',
+    previews: ['round-timer-1','status-hud-1','round-timer-2','status-hud-2','round-timer-3','status-hud-3'],
+    videos: [['round-timer','Round timer','round-timer-1'],['status-hud','HUD component','status-hud-1']]
+  },
+  'ui-motion': {
+    title: 'UI Animations', description: 'The Last Shift · Main menu and interactive settings demonstrations.',
+    previews: ['settings-1','main-menu-1','settings-2','main-menu-2','settings-3','main-menu-3','settings-4'],
+    videos: [['main-menu','Main menu interactions','main-menu-1'],['settings','Settings interactions','settings-1']]
+  }
+};
+const path = (key, name) => `${base}${key}/${name}.webp`;
+export function initShowcase() {
+  const dialog = document.querySelector('#showcaseDialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const states = [];
+  let activeKey, activeIndex = 0, entries = [], opener;
+  const picture = dialog.querySelector('#galleryImage');
+  const video = dialog.querySelector('#galleryVideo');
+  const thumbs = dialog.querySelector('.gallery-thumbs');
+  function display(index) {
+    activeIndex = (index + entries.length) % entries.length;
+    const [name, label, poster] = entries[activeIndex];
+    video.pause();
+    if(poster){
+      picture.hidden=true; picture.removeAttribute('src'); video.hidden=false;
+      video.poster=path(activeKey,poster); video.src=`${base}${activeKey}/${name}.mp4`;
+      video.setAttribute('aria-label',label);
+    }else{
+      video.hidden=true; video.removeAttribute('src'); video.load(); picture.hidden=false;
+      picture.src=path(activeKey,name); picture.alt=label;
+    }
+    dialog.querySelector('#galleryLabel').textContent = label;
+    dialog.querySelector('#galleryCount').textContent = `${activeIndex + 1} / ${entries.length}`;
+    [...thumbs.children].forEach((b,i) => {b.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');});
+  }
+  function open(key, button) {
+    activeKey = key; opener = button;
+    const data = galleries[key];
+    entries = data.videos || [['preview-1','Component overview'],['preview-2','Component collection'],['preview-3','Component details'],...data.items];
+    dialog.querySelector('#galleryTitle').textContent = data.title;
+    dialog.querySelector('#galleryDescription').textContent = data.description;
+    thumbs.replaceChildren(...entries.map(([name,label,poster],i) => {
+      const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', label);
+      const img = document.createElement('img'); img.src = path(key,poster||name); img.alt = ''; img.loading = 'lazy'; button.append(img);
+      button.addEventListener('click',()=>display(i)); return button;
+    }));
+    display(0); dialog.showModal(); document.documentElement.classList.add('gallery-lock'); refresh();
+  }
+  dialog.querySelector('.gallery-close').addEventListener('click',()=>dialog.close());
+  dialog.querySelector('.gallery-prev').addEventListener('click',()=>display(activeIndex-1));
+  dialog.querySelector('.gallery-next').addEventListener('click',()=>display(activeIndex+1));
+  dialog.addEventListener('keydown',e=>{if(e.target!==video&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();display(activeIndex+(e.key==='ArrowRight'?1:-1));}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();document.documentElement.classList.remove('gallery-lock');opener?.focus({preventScroll:true});refresh();});
+  function refresh() { states.forEach(s=>s.sync()); }
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(items=>{items.forEach(item=>{const s=states.find(s=>s.card===item.target);if(s){s.visible=item.isIntersecting;s.sync();}});},{threshold:.1}) : null;
+  document.querySelectorAll('[data-gallery]').forEach(card=>{
+    const key=card.dataset.gallery, data=galleries[key]; if(!data)return;
+    const slides=[...card.querySelectorAll('.gallery-slide')];
+    const previews=data.previews||['preview-1','preview-2','preview-3'];
+    const pause=card.querySelector('.preview-pause'), button=card.querySelector('.gallery-open');
+    let front=0, index=0, timer=0, busy=false, paused=false;
+    const state={card,visible:!observer,sync}; states.push(state);
+    function shouldRun(){return state.visible&&!paused&&!motion.matches&&!document.hidden&&!dialog.open;}
+    async function advance(){
+      if(busy||!shouldRun())return;busy=true;
+      try{
+        const next=(index+1)%previews.length, back=1-front, img=slides[back];
+        img.src=path(key,previews[next]); await img.decode();
+        if(!shouldRun())return;
+        img.classList.add('is-active');slides[front].classList.remove('is-active');front=back;index=next;
+      }catch(error){console.warn('Preview could not be loaded',error);}finally{busy=false;}
+    }
+    function sync(){
+      if(shouldRun()&&!timer)timer=window.setInterval(advance,2000);
+      else if(!shouldRun()&&timer){clearInterval(timer);timer=0;}
+      pause.hidden=motion.matches;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',`${paused?'Play':'Pause'} ${data.title} slideshow`);
+    }
+    pause.addEventListener('click',e=>{e.stopPropagation();paused=!paused;sync();});
+    button.hidden=false;button.addEventListener('click',()=>open(key,button));
+    card.addEventListener('click',e=>{if(!e.target.closest('button,a'))open(key,button);});
+    observer?.observe(card);sync();
+  });
+  document.addEventListener('visibilitychange',refresh);motion.addEventListener('change',refresh);
+}
