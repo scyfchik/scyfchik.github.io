@@ -1,4 +1,4 @@
-import { initShowcase } from './showcase.js?v=7';
+import { initShowcase } from './showcase.js?v=9';
 import { initFlowerField } from './flowerField.js?v=4';
 import { initSidePetals } from './sidePetals.js?v=5';
 

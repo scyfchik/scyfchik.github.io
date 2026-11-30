@@ -69,3 +69,7 @@ The In-game HUD and UI Animations galleries contain cropped, silent MP4 recordin
 ## Crimson V8
 
 Replaced the three scripting placeholders with nine repository cards. No changes to the hero, UI galleries or hosting configuration.
+
+## Crimson V9
+
+Four featured Luau cards contain recorded in-game demonstrations: title effects (13 clips edited into one reel), doors (two recordings), traversal and arcade. Five other packages remain source-only. The videos demonstrate TLS gameplay, not validation of the extracted public packages. The existing UI galleries and hero are unchanged.

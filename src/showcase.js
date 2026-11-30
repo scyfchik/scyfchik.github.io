@@ -17,6 +17,26 @@ const galleries = {
     title: 'UI Animations', description: 'The Last Shift · Main menu and interactive settings demonstrations.',
     previews: ['settings-1','main-menu-1','settings-2','main-menu-2','settings-3','main-menu-3','settings-4'],
     videos: [['main-menu','Main menu interactions','main-menu-1'],['settings','Settings interactions','settings-1']]
+  },
+  'title-effects': {
+    title: 'Title Effects', description: 'The Last Shift · Thirteen recorded animated title variants.',
+    previews: ['title-06', 'title-01', 'title-02', 'title-03', 'title-04', 'title-05', 'title-07', 'title-08', 'title-09', 'title-10', 'title-11', 'title-12', 'title-13'],
+    videos: [['title-reel','Animated title collection','title-06']]
+  },
+  'dynamic-doors': {
+    title: 'Dynamic Doors', description: 'The Last Shift · Door interactions and in-game swing doors.',
+    previews: ['swing-doors-1','manual-doors-1','swing-doors-2','manual-doors-2','swing-doors-3','manual-doors-3'],
+    videos: [['swing-doors','In-game swing doors','swing-doors-1'],['manual-doors','Door interactions','manual-doors-1']]
+  },
+  'traversal-system': {
+    title: 'Traversal System', description: 'The Last Shift · Obstacle vaulting during gameplay.',
+    previews: ['vaulting-2','vaulting-1','vaulting-3'],
+    videos: [['vaulting','Obstacle vaulting','vaulting-2']]
+  },
+  'arcade-system': {
+    title: 'Arcade System', description: 'The Last Shift · Arcade menu and gameplay.',
+    previews: ['arcade-play-2','arcade-play-3','arcade-play-1'],
+    videos: [['arcade-play','Arcade interaction and gameplay','arcade-play-2']]
   }
 };
 const path = (key, name) => `${base}${key}/${name}.webp`;
@@ -50,6 +70,7 @@ export function initShowcase() {
     const data = galleries[key];
     entries = data.videos || [['preview-1','Component overview'],['preview-2','Component collection'],['preview-3','Component details'],...data.items];
     dialog.querySelector('#galleryTitle').textContent = data.title;
+    for (const arrow of dialog.querySelectorAll('.gallery-prev,.gallery-next')) arrow.disabled = entries.length < 2;
     dialog.querySelector('#galleryDescription').textContent = data.description;
     thumbs.replaceChildren(...entries.map(([name,label,poster],i) => {
       const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', label);
@@ -61,7 +82,7 @@ export function initShowcase() {
   dialog.querySelector('.gallery-close').addEventListener('click',()=>dialog.close());
   dialog.querySelector('.gallery-prev').addEventListener('click',()=>display(activeIndex-1));
   dialog.querySelector('.gallery-next').addEventListener('click',()=>display(activeIndex+1));
-  dialog.addEventListener('keydown',e=>{if(e.target!==video&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();display(activeIndex+(e.key==='ArrowRight'?1:-1));}});
+  dialog.addEventListener('keydown',e=>{if(entries.length>1&&e.target!==video&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();display(activeIndex+(e.key==='ArrowRight'?1:-1));}});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();document.documentElement.classList.remove('gallery-lock');opener?.focus({preventScroll:true});refresh();});
   function refresh() { states.forEach(s=>s.sync()); }
