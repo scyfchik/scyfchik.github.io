@@ -178,3 +178,23 @@ footer{width:min(100%,1292px);margin:0 auto;padding:0 var(--side) 42px;color:#a1
 .source-heading h3{font-size:21px;letter-spacing:-.03em}
 .source-heading p{font-size:13px;color:var(--muted);margin-top:5px}
 .gallery-prev:disabled,.gallery-next:disabled{visibility:hidden}
+
+/* Keep the scene visible as the sticky stage leaves the viewport. */
+.hero{height:125svh;background:var(--bg)}
+.page-shell{margin-top:-18svh}
+#work::before{display:none}
+.hero-stage::after{inset:72% 0 0;background:linear-gradient(to bottom,transparent,var(--bg))}
+@media(max-width:620px){.hero{height:125svh}.page-shell{margin-top:-18svh}}
+@media(prefers-reduced-motion:reduce){.hero{height:100svh}.page-shell{margin-top:0}}
+
+.repository-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 42px;margin-top:24px;align-items:start}
+.repository-group{min-width:0;border-top:1px solid rgba(220,100,120,.35);padding-top:16px}
+.repository-group-heading h4{font-size:17px;font-weight:700;letter-spacing:-.025em;margin:0}
+.repository-group-heading p{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.repository-group .repository-list{border:0}
+.repository-group .repo-row{padding:12px 0;gap:12px;align-items:center}
+.repository-group .repo-copy{display:grid;grid-template-columns:1fr;gap:3px;min-width:0}
+.repository-group .repo-copy strong{font-size:14px}
+.repository-group .repo-copy>span{font-size:12px;line-height:1.5}
+.repository-group .repo-meta{font-size:15px;flex-shrink:0}
+@media(max-width:700px){.repository-groups{grid-template-columns:1fr;gap:26px}}

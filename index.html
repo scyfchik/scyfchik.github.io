@@ -24,8 +24,8 @@
   <title>Lunyxzz — Roblox Developer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="./styles/redesign.css?v=10">
-  <script type="module" src="./src/app.js?v=9"></script>
+  <link rel="stylesheet" href="./styles/redesign.css?v=12">
+  <script type="module" src="./src/app.js?v=12"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to work</a>
@@ -123,25 +123,75 @@
             <div class="work-info"><h3>Arcade System</h3><p>In-game arcade interaction and minigame footage. The published package contains simulation cores.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden>Watch demo <span aria-hidden="true">↗</span></button><a class="demo-source" href="https://github.com/scyfchik/roblox-arcade-system" target="_blank" rel="noopener noreferrer" aria-label="View Arcade System on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
         </div>
-        <div class="source-heading"><h3>More source code</h3><p>Additional Luau modules and utilities.</p></div>
-        <div class="repository-list">
-          <a class="repo-row reveal-item" id="dynamic-environment" href="https://github.com/scyfchik/roblox-dynamic-environment" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Environment on GitHub">
-            <span class="repo-copy"><strong>Dynamic Environment</strong><span>Weather effects, local lighting presets and atmospheric transitions.</span></span><span class="repo-meta">Luau <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="repo-row reveal-item" id="map-voting" href="https://github.com/scyfchik/roblox-map-voting" target="_blank" rel="noopener noreferrer" aria-label="View Map Voting on GitHub">
-            <span class="repo-copy"><strong>Map Voting</strong><span>Vote-state module with configurable options and tie handling.</span></span><span class="repo-meta">Luau <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="repo-row reveal-item" id="asset-preloader" href="https://github.com/scyfchik/roblox-asset-preloader" target="_blank" rel="noopener noreferrer" aria-label="View Asset Preloader on GitHub">
-            <span class="repo-copy"><strong>Asset Preloader</strong><span>Batched asset preloading, progress tracking and retries.</span></span><span class="repo-meta">Luau <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="repo-row reveal-item" id="scribble" href="https://github.com/scyfchik/roblox-scribble" target="_blank" rel="noopener noreferrer" aria-label="View Scribble on GitHub">
-            <span class="repo-copy"><strong>Scribble</strong><span>Noise-driven hand-drawn outline animation.</span></span><span class="repo-meta">Luau <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="repo-row reveal-item" id="responsive-scaling" href="https://github.com/scyfchik/roblox-responsive-scaling" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Scaling on GitHub">
-            <span class="repo-copy"><strong>Responsive Scaling</strong><span>Viewport-aware UI scaling and compact layout states.</span></span><span class="repo-meta">Luau <span aria-hidden="true">↗</span></span>
-          </a>
+        <div class="source-heading"><h3>More source code</h3><p>15 Luau modules, organized by purpose.</p></div>
+        <div class="repository-groups">
+          <section class="repository-group" aria-label="Gameplay Systems">
+            <header class="repository-group-heading"><h4>Gameplay Systems</h4><p>Player progression and match logic</p></header>
+            <div class="repository-list">
+              <a class="repo-row reveal-item" id="inventory-state" href="https://github.com/scyfchik/roblox-inventory-state" target="_blank" rel="noopener noreferrer" aria-label="View Inventory State on GitHub">
+                <span class="repo-copy"><strong>Inventory State</strong><span>Catalog-based item ownership and equipment state.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="quest-state" href="https://github.com/scyfchik/roblox-quest-state" target="_blank" rel="noopener noreferrer" aria-label="View Quest State on GitHub">
+                <span class="repo-copy"><strong>Quest State</strong><span>Daily and weekly progress, UTC rollover and claim state.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="stamina-state" href="https://github.com/scyfchik/roblox-stamina-state" target="_blank" rel="noopener noreferrer" aria-label="View Stamina State on GitHub">
+                <span class="repo-copy"><strong>Stamina State</strong><span>Time-based stamina drain and delayed regeneration.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="playtime-rewards" href="https://github.com/scyfchik/roblox-playtime-rewards" target="_blank" rel="noopener noreferrer" aria-label="View Playtime Rewards on GitHub">
+                <span class="repo-copy"><strong>Playtime Rewards</strong><span>Milestone eligibility and duplicate-claim prevention.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="map-voting" href="https://github.com/scyfchik/roblox-map-voting" target="_blank" rel="noopener noreferrer" aria-label="View Map Voting on GitHub">
+                <span class="repo-copy"><strong>Map Voting</strong><span>Vote-state module with configurable options and tie handling.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="repository-group" aria-label="UI & Visual Effects">
+            <header class="repository-group-heading"><h4>UI & Visual Effects</h4><p>Interface behavior and presentation</p></header>
+            <div class="repository-list">
+              <a class="repo-row reveal-item" id="notification-ui" href="https://github.com/scyfchik/roblox-notification-ui" target="_blank" rel="noopener noreferrer" aria-label="View Notification UI on GitHub">
+                <span class="repo-copy"><strong>Notification UI</strong><span>Stacked notices, banners and animated lifetime bars.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="emote-preview" href="https://github.com/scyfchik/roblox-emote-preview" target="_blank" rel="noopener noreferrer" aria-label="View Emote Preview on GitHub">
+                <span class="repo-copy"><strong>Emote Preview</strong><span>ViewportFrame avatar loading and animation playback.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="scribble" href="https://github.com/scyfchik/roblox-scribble" target="_blank" rel="noopener noreferrer" aria-label="View Scribble on GitHub">
+                <span class="repo-copy"><strong>Scribble</strong><span>Noise-driven hand-drawn outline animation.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="responsive-scaling" href="https://github.com/scyfchik/roblox-responsive-scaling" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Scaling on GitHub">
+                <span class="repo-copy"><strong>Responsive Scaling</strong><span>Viewport-aware UI scaling and compact layout states.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="repository-group" aria-label="World & Characters">
+            <header class="repository-group-heading"><h4>World & Characters</h4><p>Navigation, atmosphere and cameras</p></header>
+            <div class="repository-list">
+              <a class="repo-row reveal-item" id="npc-navigation" href="https://github.com/scyfchik/roblox-npc-navigation" target="_blank" rel="noopener noreferrer" aria-label="View NPC Navigation on GitHub">
+                <span class="repo-copy"><strong>NPC Navigation</strong><span>Server-side waypoint navigation and stale path-request handling.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="dynamic-environment" href="https://github.com/scyfchik/roblox-dynamic-environment" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Environment on GitHub">
+                <span class="repo-copy"><strong>Dynamic Environment</strong><span>Weather effects, local lighting presets and atmospheric transitions.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="spectate-camera" href="https://github.com/scyfchik/roblox-spectate-camera" target="_blank" rel="noopener noreferrer" aria-label="View Spectate Camera on GitHub">
+                <span class="repo-copy"><strong>Spectate Camera</strong><span>Player cycling, target recovery and camera restoration.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="camera-shake" href="https://github.com/scyfchik/roblox-camera-shake" target="_blank" rel="noopener noreferrer" aria-label="View Camera Shake on GitHub">
+                <span class="repo-copy"><strong>Camera Shake</strong><span>Cancellable camera feedback with a reduced-motion option.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+          <section class="repository-group" aria-label="Developer Utilities">
+            <header class="repository-group-heading"><h4>Developer Utilities</h4><p>Asset and model workflows</p></header>
+            <div class="repository-list">
+              <a class="repo-row reveal-item" id="asset-preloader" href="https://github.com/scyfchik/roblox-asset-preloader" target="_blank" rel="noopener noreferrer" aria-label="View Asset Preloader on GitHub">
+                <span class="repo-copy"><strong>Asset Preloader</strong><span>Batched asset preloading, progress tracking and retries.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+              <a class="repo-row reveal-item" id="model-sanitizer" href="https://github.com/scyfchik/roblox-model-sanitizer" target="_blank" rel="noopener noreferrer" aria-label="View Model Sanitizer on GitHub">
+                <span class="repo-copy"><strong>Model Sanitizer</strong><span>Removes descendant scripts from a supplied model.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
         </div>
-        <p class="repo-note">Source packages are experimental extracts from TLS, prepared with AI-assisted refactoring. The videos demonstrate the original in-game systems, not standalone package validation.</p>
+        <p class="repo-note">Source packages are experimental extracts from TLS, prepared with AI-assisted refactoring. The videos demonstrate the original in-game systems, not standalone package validation. See each README for scope and pending Studio checks.</p>
         <a class="text-link" href="https://github.com/scyfchik?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
       </section>
       <section class="section services reveal" id="services" aria-labelledby="services-title">

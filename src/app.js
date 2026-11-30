@@ -53,7 +53,7 @@ function initHeroTransition() {
 
   function measure() {
     startY = hero.getBoundingClientRect().top + window.scrollY;
-    travel = Math.max(1, hero.offsetHeight - stage.offsetHeight);
+    travel = Math.max(1, stage.offsetHeight * .82);
   }
   function paint(progress) {
     current = progress;
