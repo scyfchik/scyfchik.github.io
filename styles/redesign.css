@@ -172,3 +172,17 @@ footer{width:min(100%,1292px);margin:0 auto;padding:0 var(--side) 42px;color:#a1
 .repo-link span{font-size:17px}
 .repo-note{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.6}
 @media(max-width:620px){.repo-card{min-height:0}.repo-top{padding:16px 18px 0}.repo-card .work-info{padding:14px 18px 16px}.repo-link{padding:12px 18px}}
+
+/* Recorded gameplay projects */
+.scripting-featured{align-items:stretch}
+.scripting-demo{display:flex;flex-direction:column}
+.scripting-demo .work-info{flex:1;display:flex;flex-direction:column}
+.scripting-demo .work-media{background:#0b090b}
+.demo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:auto;padding-top:16px}
+.demo-actions .gallery-open{margin:0}
+.demo-source{color:var(--muted);font-size:13px;font-weight:700}
+.demo-source:hover{color:var(--accent);text-decoration:underline}
+.source-heading{margin:36px 0 16px}
+.source-heading h3{font-size:21px;letter-spacing:-.03em}
+.source-heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.gallery-prev:disabled,.gallery-next:disabled{visibility:hidden}
