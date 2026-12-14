@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lunyxzz — Roblox developer, UI designer and Luau scripter. Explore interface design and Roblox gameplay systems.">
-  <meta name="theme-color" content="#100709">
+  <meta name="theme-color" content="#080809">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lunyxzz">
   <meta property="og:locale" content="en_US">
@@ -23,51 +23,58 @@
   <meta name="twitter:image:alt" content="Lunyxzz portfolio — UI Designer, Luau Scripter and Roblox Developer">
   <title>Lunyxzz — Roblox Developer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="./styles/redesign.css?v=12">
-  <script type="module" src="./src/app.js?v=12"></script>
+  <link rel="preload" href="./assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles/redesign.css?v=14">
+  <script type="module" src="./src/app.js?v=14"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to work</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  </svg>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Lunyxzz, back to top">Lunyxzz.</a>
-    <nav aria-label="Primary navigation">
-      <a href="#work">Work</a><a href="#scripting">Scripting</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="wordmark" href="#top" aria-label="Lunyxzz, back to top"><img src="./favicon.svg" width="26" height="26" alt="">lunyxzz.</a>
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation" hidden></button>
+    <nav id="navigation" aria-label="Primary navigation">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
     </nav>
+    <a class="pill primary" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </header>
 
+  <div class="landscape" aria-hidden="true"><canvas id="flowerField"></canvas></div>
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-stage">
-        <div class="flower-fallback" id="flowerFallback" aria-hidden="true"></div>
-        <canvas id="flowerField" aria-hidden="true"></canvas>
-        <div class="hero-copy">
-          <h1 id="hero-title">Lunyxzz.</h1>
-          <p>UI Designer <span aria-hidden="true">·</span> Luau Scripter <span aria-hidden="true">·</span> Roblox Developer</p>
-          <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-        </div>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>made by</span> <span>luny<b>x</b>zz.</span></h1>
+        <p>UI Designer <span>·</span> Luau Scripter <span>·</span> Roblox Developer</p>
+        <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
       </div>
     </section>
-
     <div class="page-shell">
-      <section class="section reveal" id="work" aria-labelledby="work-title">
-        <div class="section-heading"><h2 id="work-title">UI Design</h2><p>Roblox interfaces, from concept in Figma to implementation in Studio.</p></div>
+      <section class="section" id="work" aria-labelledby="work-title">
+        <h2 class="display reveal" id="work-title">selected work.</h2>
+        <div class="subheading reveal"><h3>UI Design</h3><p>Roblox interfaces, from concept in Figma to implementation in Studio.</p></div>
         <div class="work-grid ui-grid">
           <article class="work-card reveal-item gallery-card" id="horror-ui" data-gallery="horror-ui">
-            <div class="work-media gallery-preview">
-              <img class="gallery-slide is-active" src="./assets/showcase/horror-ui/preview-1.webp" alt="Horror UI Kit — component collection" width="960" height="540" loading="lazy" decoding="async">
+            <div class="work-media gallery-preview kit">
+              <img class="gallery-slide is-active" src="./assets/showcase/horror-ui/preview-1.webp" alt="Horror UI Kit — component collection" width="960" height="540" decoding="async">
+              <img class="wing" src="./assets/showcase/horror-ui/preview-2.webp" alt="" loading="lazy" fetchpriority="low" decoding="async">
+              <img class="wing right" src="./assets/showcase/horror-ui/preview-3.webp" alt="" loading="lazy" fetchpriority="low" decoding="async">
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Horror UI Kit slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Horror UI Kit</h3><p>Textured buttons, panels and player cards for an atmospheric horror interface.</p><button class="gallery-open" type="button" hidden>View collection <span aria-hidden="true">↗</span></button></div>
+            <div class="work-info"><span class="role">Figma · The Last Shift</span><h3>Horror UI Kit</h3><p>Textured buttons, panels and player cards for an atmospheric horror interface.</p><button class="gallery-open" type="button" hidden><span class="sr-only">View collection</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
           </article>
           <article class="work-card reveal-item gallery-card" id="simulator-ui" data-gallery="simulator-ui">
-            <div class="work-media gallery-preview">
-              <img class="gallery-slide is-active" src="./assets/showcase/simulator-ui/preview-1.webp" alt="Simulator UI Kit — component collection" width="960" height="540" loading="lazy" decoding="async">
+            <div class="work-media gallery-preview kit">
+              <img class="gallery-slide is-active" src="./assets/showcase/simulator-ui/preview-1.webp" alt="Simulator UI Kit — component collection" width="960" height="540" decoding="async">
+              <img class="wing" src="./assets/showcase/simulator-ui/preview-2.webp" alt="" loading="lazy" fetchpriority="low" decoding="async">
+              <img class="wing right" src="./assets/showcase/simulator-ui/preview-3.webp" alt="" loading="lazy" fetchpriority="low" decoding="async">
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Simulator UI Kit slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Simulator UI Kit</h3><p>Colorful buttons, status indicators and reusable components for simulator gameplay.</p><button class="gallery-open" type="button" hidden>View collection <span aria-hidden="true">↗</span></button></div>
+            <div class="work-info"><span class="role">Figma · Hide the Mess</span><h3>Simulator UI Kit</h3><p>Colorful buttons, status indicators and reusable components for simulator gameplay.</p><button class="gallery-open" type="button" hidden><span class="sr-only">View collection</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
           </article>
           <article class="work-card reveal-item gallery-card" id="game-hud" data-gallery="game-hud">
             <div class="work-media gallery-preview">
@@ -75,7 +82,7 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause In-game HUD slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>In-game HUD</h3><p>Round timer and a player HUD component, demonstrated in Roblox Studio.</p><button class="gallery-open" type="button" hidden>Watch demos <span aria-hidden="true">↗</span></button></div>
+            <div class="work-info"><span class="role">UI Implementation · The Last Shift</span><h3>In-game HUD</h3><p>Round timer and a player HUD component, demonstrated in Roblox Studio.</p><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demos</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
           </article>
           <article class="work-card reveal-item gallery-card" id="ui-motion" data-gallery="ui-motion">
             <div class="work-media gallery-preview">
@@ -83,12 +90,12 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause UI Animations slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>UI Animations</h3><p>Main menu interactions and settings controls with animated component states.</p><button class="gallery-open" type="button" hidden>Watch demos <span aria-hidden="true">↗</span></button></div>
+            <div class="work-info"><span class="role">Interface Motion · The Last Shift</span><h3>UI Animations</h3><p>Main menu interactions and settings controls with animated component states.</p><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demos</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
           </article>
         </div>
       </section>
-      <section class="section reveal" id="scripting" aria-labelledby="scripting-title">
-        <div class="section-heading"><h2 id="scripting-title">Luau Scripting</h2><p>Gameplay systems in The Last Shift, with recorded demonstrations and source code.</p></div>
+      <section class="section" id="scripting" aria-labelledby="scripting-title">
+        <div class="subheading reveal"><h2 id="scripting-title">Luau Scripting</h2><p>Gameplay systems in The Last Shift, with recorded demonstrations and source code.</p></div>
         <div class="work-grid ui-grid scripting-featured">
           <article class="work-card reveal-item gallery-card scripting-demo" id="title-effects" data-gallery="title-effects">
             <div class="work-media gallery-preview">
@@ -96,7 +103,7 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Title Effects slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Title Effects</h3><p>Animated player titles and visual effects, shown across thirteen title variants.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden>Watch demo <span aria-hidden="true">↗</span></button><a class="demo-source" href="https://github.com/scyfchik/roblox-title-effects" target="_blank" rel="noopener noreferrer" aria-label="View Title Effects on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
+            <div class="work-info"><span class="role">Luau · The Last Shift</span><h3>Title Effects</h3><p>Animated player titles and visual effects, shown across thirteen title variants.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="demo-source" href="https://github.com/scyfchik/roblox-title-effects" target="_blank" rel="noopener noreferrer" aria-label="View Title Effects on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="work-card reveal-item gallery-card scripting-demo" id="dynamic-doors" data-gallery="dynamic-doors">
             <div class="work-media gallery-preview">
@@ -104,7 +111,7 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Dynamic Doors slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Dynamic Doors</h3><p>Door interactions and automatic swing motion demonstrated in The Last Shift.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden>Watch demo <span aria-hidden="true">↗</span></button><a class="demo-source" href="https://github.com/scyfchik/roblox-dynamic-doors" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Doors on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
+            <div class="work-info"><span class="role">Luau · The Last Shift</span><h3>Dynamic Doors</h3><p>Door interactions and automatic swing motion demonstrated in The Last Shift.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="demo-source" href="https://github.com/scyfchik/roblox-dynamic-doors" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Doors on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="work-card reveal-item gallery-card scripting-demo" id="traversal-system" data-gallery="traversal-system">
             <div class="work-media gallery-preview">
@@ -112,7 +119,7 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Traversal System slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Traversal System</h3><p>Vaulting over obstacles in the game. The published module contains movement helpers.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden>Watch demo <span aria-hidden="true">↗</span></button><a class="demo-source" href="https://github.com/scyfchik/roblox-traversal-system" target="_blank" rel="noopener noreferrer" aria-label="View Traversal System on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
+            <div class="work-info"><span class="role">Luau · The Last Shift</span><h3>Traversal System</h3><p>Vaulting over obstacles in the game. The published module contains movement helpers.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="demo-source" href="https://github.com/scyfchik/roblox-traversal-system" target="_blank" rel="noopener noreferrer" aria-label="View Traversal System on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="work-card reveal-item gallery-card scripting-demo" id="arcade-system" data-gallery="arcade-system">
             <div class="work-media gallery-preview">
@@ -120,27 +127,28 @@
               <img class="gallery-slide" alt="" aria-hidden="true" width="960" height="540" decoding="async">
               <button class="preview-pause" type="button" aria-label="Pause Arcade System slideshow" hidden>Ⅱ</button>
             </div>
-            <div class="work-info"><h3>Arcade System</h3><p>In-game arcade interaction and minigame footage. The published package contains simulation cores.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden>Watch demo <span aria-hidden="true">↗</span></button><a class="demo-source" href="https://github.com/scyfchik/roblox-arcade-system" target="_blank" rel="noopener noreferrer" aria-label="View Arcade System on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
+            <div class="work-info"><span class="role">Luau · The Last Shift</span><h3>Arcade System</h3><p>In-game arcade interaction and minigame footage. The published package contains simulation cores.</p><div class="demo-actions"><button class="gallery-open" type="button" hidden><span class="sr-only">Watch demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="demo-source" href="https://github.com/scyfchik/roblox-arcade-system" target="_blank" rel="noopener noreferrer" aria-label="View Arcade System on GitHub">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
         </div>
-        <div class="source-heading"><h3>More source code</h3><p>15 Luau modules, organized by purpose.</p></div>
+        <details class="index reveal" id="repositories">
+          <summary>More source code <small>15 Luau modules</small></summary>
         <div class="repository-groups">
           <section class="repository-group" aria-label="Gameplay Systems">
             <header class="repository-group-heading"><h4>Gameplay Systems</h4><p>Player progression and match logic</p></header>
             <div class="repository-list">
-              <a class="repo-row reveal-item" id="inventory-state" href="https://github.com/scyfchik/roblox-inventory-state" target="_blank" rel="noopener noreferrer" aria-label="View Inventory State on GitHub">
+              <a class="repo-row" id="inventory-state" href="https://github.com/scyfchik/roblox-inventory-state" target="_blank" rel="noopener noreferrer" aria-label="View Inventory State on GitHub">
                 <span class="repo-copy"><strong>Inventory State</strong><span>Catalog-based item ownership and equipment state.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="quest-state" href="https://github.com/scyfchik/roblox-quest-state" target="_blank" rel="noopener noreferrer" aria-label="View Quest State on GitHub">
+              <a class="repo-row" id="quest-state" href="https://github.com/scyfchik/roblox-quest-state" target="_blank" rel="noopener noreferrer" aria-label="View Quest State on GitHub">
                 <span class="repo-copy"><strong>Quest State</strong><span>Daily and weekly progress, UTC rollover and claim state.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="stamina-state" href="https://github.com/scyfchik/roblox-stamina-state" target="_blank" rel="noopener noreferrer" aria-label="View Stamina State on GitHub">
+              <a class="repo-row" id="stamina-state" href="https://github.com/scyfchik/roblox-stamina-state" target="_blank" rel="noopener noreferrer" aria-label="View Stamina State on GitHub">
                 <span class="repo-copy"><strong>Stamina State</strong><span>Time-based stamina drain and delayed regeneration.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="playtime-rewards" href="https://github.com/scyfchik/roblox-playtime-rewards" target="_blank" rel="noopener noreferrer" aria-label="View Playtime Rewards on GitHub">
+              <a class="repo-row" id="playtime-rewards" href="https://github.com/scyfchik/roblox-playtime-rewards" target="_blank" rel="noopener noreferrer" aria-label="View Playtime Rewards on GitHub">
                 <span class="repo-copy"><strong>Playtime Rewards</strong><span>Milestone eligibility and duplicate-claim prevention.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="map-voting" href="https://github.com/scyfchik/roblox-map-voting" target="_blank" rel="noopener noreferrer" aria-label="View Map Voting on GitHub">
+              <a class="repo-row" id="map-voting" href="https://github.com/scyfchik/roblox-map-voting" target="_blank" rel="noopener noreferrer" aria-label="View Map Voting on GitHub">
                 <span class="repo-copy"><strong>Map Voting</strong><span>Vote-state module with configurable options and tie handling.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -148,16 +156,16 @@
           <section class="repository-group" aria-label="UI & Visual Effects">
             <header class="repository-group-heading"><h4>UI & Visual Effects</h4><p>Interface behavior and presentation</p></header>
             <div class="repository-list">
-              <a class="repo-row reveal-item" id="notification-ui" href="https://github.com/scyfchik/roblox-notification-ui" target="_blank" rel="noopener noreferrer" aria-label="View Notification UI on GitHub">
+              <a class="repo-row" id="notification-ui" href="https://github.com/scyfchik/roblox-notification-ui" target="_blank" rel="noopener noreferrer" aria-label="View Notification UI on GitHub">
                 <span class="repo-copy"><strong>Notification UI</strong><span>Stacked notices, banners and animated lifetime bars.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="emote-preview" href="https://github.com/scyfchik/roblox-emote-preview" target="_blank" rel="noopener noreferrer" aria-label="View Emote Preview on GitHub">
+              <a class="repo-row" id="emote-preview" href="https://github.com/scyfchik/roblox-emote-preview" target="_blank" rel="noopener noreferrer" aria-label="View Emote Preview on GitHub">
                 <span class="repo-copy"><strong>Emote Preview</strong><span>ViewportFrame avatar loading and animation playback.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="scribble" href="https://github.com/scyfchik/roblox-scribble" target="_blank" rel="noopener noreferrer" aria-label="View Scribble on GitHub">
+              <a class="repo-row" id="scribble" href="https://github.com/scyfchik/roblox-scribble" target="_blank" rel="noopener noreferrer" aria-label="View Scribble on GitHub">
                 <span class="repo-copy"><strong>Scribble</strong><span>Noise-driven hand-drawn outline animation.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="responsive-scaling" href="https://github.com/scyfchik/roblox-responsive-scaling" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Scaling on GitHub">
+              <a class="repo-row" id="responsive-scaling" href="https://github.com/scyfchik/roblox-responsive-scaling" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Scaling on GitHub">
                 <span class="repo-copy"><strong>Responsive Scaling</strong><span>Viewport-aware UI scaling and compact layout states.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -165,16 +173,16 @@
           <section class="repository-group" aria-label="World & Characters">
             <header class="repository-group-heading"><h4>World & Characters</h4><p>Navigation, atmosphere and cameras</p></header>
             <div class="repository-list">
-              <a class="repo-row reveal-item" id="npc-navigation" href="https://github.com/scyfchik/roblox-npc-navigation" target="_blank" rel="noopener noreferrer" aria-label="View NPC Navigation on GitHub">
+              <a class="repo-row" id="npc-navigation" href="https://github.com/scyfchik/roblox-npc-navigation" target="_blank" rel="noopener noreferrer" aria-label="View NPC Navigation on GitHub">
                 <span class="repo-copy"><strong>NPC Navigation</strong><span>Server-side waypoint navigation and stale path-request handling.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="dynamic-environment" href="https://github.com/scyfchik/roblox-dynamic-environment" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Environment on GitHub">
+              <a class="repo-row" id="dynamic-environment" href="https://github.com/scyfchik/roblox-dynamic-environment" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Environment on GitHub">
                 <span class="repo-copy"><strong>Dynamic Environment</strong><span>Weather effects, local lighting presets and atmospheric transitions.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="spectate-camera" href="https://github.com/scyfchik/roblox-spectate-camera" target="_blank" rel="noopener noreferrer" aria-label="View Spectate Camera on GitHub">
+              <a class="repo-row" id="spectate-camera" href="https://github.com/scyfchik/roblox-spectate-camera" target="_blank" rel="noopener noreferrer" aria-label="View Spectate Camera on GitHub">
                 <span class="repo-copy"><strong>Spectate Camera</strong><span>Player cycling, target recovery and camera restoration.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="camera-shake" href="https://github.com/scyfchik/roblox-camera-shake" target="_blank" rel="noopener noreferrer" aria-label="View Camera Shake on GitHub">
+              <a class="repo-row" id="camera-shake" href="https://github.com/scyfchik/roblox-camera-shake" target="_blank" rel="noopener noreferrer" aria-label="View Camera Shake on GitHub">
                 <span class="repo-copy"><strong>Camera Shake</strong><span>Cancellable camera feedback with a reduced-motion option.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -182,32 +190,24 @@
           <section class="repository-group" aria-label="Developer Utilities">
             <header class="repository-group-heading"><h4>Developer Utilities</h4><p>Asset and model workflows</p></header>
             <div class="repository-list">
-              <a class="repo-row reveal-item" id="asset-preloader" href="https://github.com/scyfchik/roblox-asset-preloader" target="_blank" rel="noopener noreferrer" aria-label="View Asset Preloader on GitHub">
+              <a class="repo-row" id="asset-preloader" href="https://github.com/scyfchik/roblox-asset-preloader" target="_blank" rel="noopener noreferrer" aria-label="View Asset Preloader on GitHub">
                 <span class="repo-copy"><strong>Asset Preloader</strong><span>Batched asset preloading, progress tracking and retries.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
-              <a class="repo-row reveal-item" id="model-sanitizer" href="https://github.com/scyfchik/roblox-model-sanitizer" target="_blank" rel="noopener noreferrer" aria-label="View Model Sanitizer on GitHub">
+              <a class="repo-row" id="model-sanitizer" href="https://github.com/scyfchik/roblox-model-sanitizer" target="_blank" rel="noopener noreferrer" aria-label="View Model Sanitizer on GitHub">
                 <span class="repo-copy"><strong>Model Sanitizer</strong><span>Removes descendant scripts from a supplied model.</span></span><span class="repo-meta" aria-hidden="true">↗</span>
               </a>
             </div>
           </section>
         </div>
-        <p class="repo-note">Source packages are experimental extracts from TLS, prepared with AI-assisted refactoring. The videos demonstrate the original in-game systems, not standalone package validation. See each README for scope and pending Studio checks.</p>
+        <p class="repo-note">Source packages are experimental extracts from TLS, prepared with AI-assisted refactoring. The videos show the original in-game systems. See each README for package scope and pending Studio validation.</p>
         <a class="text-link" href="https://github.com/scyfchik?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+        </details>
       </section>
-      <section class="section services reveal" id="services" aria-labelledby="services-title">
-        <div class="section-heading"><h2 id="services-title">What I do</h2><p>Design and development for Roblox experiences.</p></div>
-        <div class="service-list">
-          <article><h3>UI Design</h3><p>Figma layouts, reusable components and visual systems.</p></article>
-          <article><h3>Studio Implementation</h3><p>Responsive layouts, interface animations and interactive elements.</p></article>
-          <article><h3>Luau Scripting</h3><p>Gameplay systems, mechanics and UI functionality.</p></article>
-        </div>
-      </section>
-      <section class="section about reveal" id="about" aria-labelledby="about-title">
-        <div class="section-heading"><h2 id="about-title">About me</h2></div>
-        <div class="about-copy"><p>I'm Lunyxzz, a Roblox developer focused on UI design and Luau scripting. I design interfaces in Figma, build them in Roblox Studio and work on gameplay systems.</p><p>My background in technical QA also helps me approach development with attention to functionality and usability. I'm open to commissions and long-term collaboration.</p></div>
-      </section>
-      <section class="section experience reveal" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading"><h2 id="experience-title">QA &amp; community</h2><p>Previous contributions and roles across Roblox experiences.</p></div>
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <h2 class="display reveal" id="about-title">about me.</h2>
+        <div class="about-copy reveal"><p>I'm Lunyxzz, a Roblox developer focused on UI design and Luau scripting. I design interfaces in Figma, build them in Roblox Studio and work on gameplay systems.</p><p>My background in technical QA also helps me approach development with attention to functionality and usability. I'm open to commissions and long-term collaboration.</p></div>
+        <details class="index reveal" id="experience">
+          <summary id="experience-title">QA &amp; community <small>Previous roles</small></summary>
         <div class="experience-grid">
           <a class="experience-row" href="https://www.roblox.com/games/7041939546/Catalog-Avatar-Creator" target="_blank" rel="noopener noreferrer"><span><strong>Catalog Avatar Creator</strong><small>QA Contributor</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a class="experience-row" href="https://www.roblox.com/games/17516596118/Hypershot" target="_blank" rel="noopener noreferrer"><span><strong>HyperShot</strong><small>Moderator</small></span><span class="arrow" aria-hidden="true">↗</span></a>
@@ -220,12 +220,31 @@
           <a class="experience-row" href="https://www.roblox.com/games/96168869671905/ROB-IT" target="_blank" rel="noopener noreferrer"><span><strong>ROB IT</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
           <a class="experience-row" href="https://www.roblox.com/games/75519253084635/The-Apocalypse" target="_blank" rel="noopener noreferrer"><span><strong>The Apocalypse</strong><small>QA Tester</small></span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
+        </details>
       </section>
-
-      <section class="contact reveal" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Have a project?</h2><p>Open to UI commissions and long-term development opportunities.</p>
+      <section class="section services" id="services" aria-labelledby="services-title">
+        <div class="section-heading"><h2 class="display reveal" id="services-title"><em>what</em> I do.</h2><p>Design and development for Roblox experiences.</p></div>
+        <div class="service-list">
+          <article class="reveal-item"><h3>UI Design</h3><p>Figma layouts, reusable components and visual systems.</p></article>
+          <article class="reveal-item"><h3>Studio Implementation</h3><p>Responsive layouts, interface animations and interactive elements.</p></article>
+          <article class="reveal-item"><h3>Luau Scripting</h3><p>Gameplay systems, mechanics and UI functionality.</p></article>
+        </div>
+      </section>
+      <section class="section" id="process" aria-labelledby="process-title">
+        <h2 class="display reveal" id="process-title"><em>how</em> I work.</h2>
+        <ol class="steps">
+          <li class="reveal-item"><h3>Discovery</h3><p>We walk through the game, who plays it and what they need to do on each screen.</p></li>
+          <li class="reveal-item"><h3>Design</h3><p>I map the player flow in Figma, then design the layouts, components and their states.</p></li>
+          <li class="reveal-item"><h3>Implementation</h3><p>I build the interface in Roblox Studio and use Luau to connect it to gameplay.</p></li>
+          <li class="reveal-item"><h3>Refinement</h3><p>I test on different screen sizes, adjust timing and spacing, and check fixes in play.</p></li>
+        </ol>
+      </section>
+    </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="display reveal" id="contact-title"><em>have</em> a project?</h2>
+        <p class="reveal">Open to UI commissions and long-term development opportunities.</p>
         <div class="contact-actions">
-          <button class="contact-button primary" id="discordButton" type="button" data-value="scyfchik" aria-describedby="discordStatus">
+          <button class="contact-button primary" id="discordButton" aria-label="Discord · Copy username scyfchik" title="Copy Discord username · scyfchik" type="button" data-value="scyfchik" aria-describedby="discordStatus">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A16.8 16.8 0 0 0 15.4 4l-.5 1a15.4 15.4 0 0 0-5.8 0L8.6 4a16.8 16.8 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.7A16.5 16.5 0 0 0 6.5 19l1.2-1.6a10.7 10.7 0 0 1-1.9-.9l.5-.4c3.7 1.7 7.7 1.7 11.4 0l.5.4c-.6.4-1.3.7-1.9.9l1.2 1.6a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-3-11.3ZM8.6 14.6c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2.1 1 2 2.3c0 1.3-.9 2.3-2 2.3Zm6.8 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2.1 1 2 2.3c0 1.3-.9 2.3-2 2.3Z"/></svg><span>Discord</span>
           </button>
           <a class="contact-button" href="https://github.com/scyfchik" target="_blank" rel="noopener noreferrer">
@@ -234,14 +253,14 @@
         </div>
         <span class="sr-only" id="discordStatus" role="status" aria-live="polite"></span>
       </section>
-    </div>
   </main>
-  <dialog class="showcase-dialog" id="showcaseDialog" aria-labelledby="galleryTitle">
+  <dialog class="showcase-dialog" id="showcaseDialog" aria-labelledby="galleryTitle" aria-describedby="galleryDescription galleryBrief">
     <div class="gallery-header"><div><h2 id="galleryTitle"></h2><p id="galleryDescription"></p></div><button class="gallery-close" type="button" aria-label="Close gallery">×</button></div>
+    <p id="galleryBrief"></p>
     <div class="gallery-stage"><button class="gallery-prev" type="button" aria-label="Previous item">‹</button><div class="gallery-media"><img id="galleryImage" alt=""><video id="galleryVideo" controls playsinline preload="metadata" hidden></video></div><button class="gallery-next" type="button" aria-label="Next item">›</button></div>
     <div class="gallery-caption"><span id="galleryLabel"></span><span id="galleryCount" aria-live="polite"></span></div>
     <div class="gallery-thumbs" aria-label="Gallery items"></div>
   </dialog>
-  <footer><span>© <span id="currentYear"></span> Lunyxzz.</span></footer>
+  <footer><span>© <span id="currentYear"></span> Lunyxzz.</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -1,32 +1,26 @@
 # Lunyxzz portfolio
 
-Minimal one-page portfolio for Roblox development, Lua scripting, and quality assurance. Live at https://lunyxzz.pages.dev.
+A static, one-page portfolio for Roblox UI design, Luau scripting and QA. The site uses HTML, CSS and native JavaScript modules.
 
-The site uses plain HTML, CSS, ES modules, and a procedural Three.js flower field. There is no build step.
+## Preview and deployment
 
-## Running locally
+Run `python -m http.server 5173 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:5173/. ES modules require HTTP.
 
-Serve the repository over HTTP:
+The root remains directly deployable. Run `npm run build` with Node.js 20 or later to copy the static files into `dist/` for a separate production deployment. No package installation is required.
 
-```bash
-npx http-server -p 5173 -c-1
-```
+## Editing the site
 
-Opening `index.html` directly is not supported because the page uses ES modules.
+- `index.html` contains project cards, repository links, previous roles, contact actions and SEO metadata.
+- `styles/redesign.css` controls responsive layouts, transitions and reduced motion.
+- `assets/fonts/` contains the Latin variable fonts Unbounded and Manrope with their SIL Open Font Licenses.
+- `src/app.js` handles navigation, section reveals and Discord username copying.
+- `src/flowerField.js` draws a perspective flower field on Canvas. The horizon is cached and the foreground responds to the pointer and native scrolling. Scroll velocity controls how many petals lift off and how far they drift. Each flower keeps a single reusable flight state, so scrolling back restores the original silhouette. Animation pauses below the hero and in hidden tabs. Reduced motion keeps the field still.
+- `src/showcase.js` maps each card's `data-gallery` key to a description and WebP or MP4 files in `assets/showcase/`. Slides rotate while in view. Visitors can pause previews, navigate the viewer with arrow keys and close it with Escape. Videos play on request.
+- `src/data/*Projects.js` holds project records used by the stats workflow. Keep those records in sync with relevant Roblox projects.
 
-## Structure
+## Project sources
 
-- `index.html` — page content and project links
-- `styles/redesign.css` — the complete responsive visual system
-- `src/app.js` — section reveals, contact interaction, and static flower fallback
-- `src/flowerField.js` — instanced Three.js flower field
-- `src/data/*Projects.js` — project records used by the stats updater
-- `data/` — cached Roblox and studio stats
-- `scripts/update-roblox-stats.mjs` — Roblox API stats updater
-
-## Updating projects
-
-The redesigned page intentionally shows a curated set of projects. Update its visible cards in `index.html`. Keep matching records in `src/data/qaProjects.js`, `src/data/contributionProjects.js`, or `src/data/communityProjects.js` so the scheduled stats workflow can continue resolving Roblox projects.
+Four Luau projects include recordings from The Last Shift. The source packages are experimental extracts prepared with AI-assisted refactoring. See each linked README for scope and pending Roblox Studio validation.
 
 ## Stats automation
 
@@ -35,41 +29,3 @@ The redesigned page intentionally shows a curated set of projects. Update its vi
 ```bash
 npm run update:roblox-stats
 ```
-
-## Development showcase
-
-UI Design contains four galleries with actual supplied images and video demos. Luau Scripting lists nine standalone experimental packages linked to GitHub. They are adapted from The Last Shift with AI-assisted refactoring; Roblox Studio validation is pending. The arcade, map voting and traversal packages are core modules, not complete standalone games or movement systems.
-
-Edit the repository cards in `index.html`. Gameplay videos can be added later without changing the existing UI galleries. The old SVG placeholders are no longer used by the page.
-
-## Hero motion
-
-Camera forward movement is time-driven (1.45 units/sec), and vertical movement and petal release are scroll-driven. The animation uses frame-time independent damping and updates instance matrices every rendered frame. Geometry/detail and instance count are reduced to lower GPU load; the field pauses offscreen and in hidden tabs. Reduced-motion mode renders a static field. Three.js is loaded from a pinned CDN; if unavailable or WebGL fails, the page displays the static CSS fallback and other page features keep working. No build step is required.
-
-## Crimson V4
-
-- Native wheel, trackpad, touch, keyboard and scrollbar scrolling; no automatic page scrolling or wheel interception. Explicit navigation links retain browser smooth scrolling.
-- Shorter hero (145svh) with a 45svh camera transition. The scene eases toward actual scroll progress; forward flight remains independent.
-- Dense meadow layout retained. Visible instances are packed into active buffers instead of submitting hidden flowers; distant petals and leaves use thinner geometry. Adaptive render resolution and a pixel budget reduce GPU load. Rendering pauses offscreen, in hidden tabs and once the hero fades out.
-- Reduced-motion mode retains a static hero. Three.js and Google Fonts remain external dependencies; the static fallback is available if Three.js fails to load.
-- UI and Luau showcase placeholders remain unchanged; QA is below the development sections.
-
-## Crimson V5
-
-A decorative, CSS-animated petal layer appears along the outside gutters after scrolling into the work area. It is independent of the hero WebGL scene, never intercepts input, pauses outside the content area or in hidden tabs, uses fewer petals on small screens, and is disabled in reduced-motion mode. No changes were made to showcase content or native scrolling.
-
-## Showcase galleries (V6)
-
-Horror UI Kit and Simulator UI Kit use actual supplied component images, stored as WebP in `assets/showcase/horror-ui/` and `assets/showcase/simulator-ui/`. Each card rotates through three composed previews every two seconds while visible. Pause controls, hidden tabs, reduced-motion settings and open galleries suspend rotation. The gallery shows the three compositions and all seven individual assets per kit. Edit `src/showcase.js` to update image lists and descriptions. The remaining HUD, animation and scripting cards are placeholders until their own assets are supplied.
-
-## Recorded UI demos
-
-The In-game HUD and UI Animations galleries contain cropped, silent MP4 recordings with real WebP previews. Card previews change every two seconds; video playback is user-controlled in the gallery and stopped when it closes. Original recordings are unchanged.
-
-## Crimson V8
-
-Replaced the three scripting placeholders with nine repository cards. No changes to the hero, UI galleries or hosting configuration.
-
-## Crimson V9
-
-Four featured Luau cards contain recorded in-game demonstrations: title effects (13 clips edited into one reel), doors (two recordings), traversal and arcade. Five other packages remain source-only. The videos demonstrate TLS gameplay, not validation of the extracted public packages. The existing UI galleries and hero are unchanged.

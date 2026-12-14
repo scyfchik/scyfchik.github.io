@@ -1,517 +1,321 @@
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js';
-const PETALS_PER_FLOWER = 5;
-const FORWARD_SPEED = 1.45;
+const turn = Math.PI * 2;
+const clamp = x => Math.max(0, Math.min(1, x));
+const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
-function seededRandom(seed) {
-  let value = seed >>> 0;
-  return () => {
-    value = (value * 1664525 + 1013904223) >>> 0;
-    return value / 4294967296;
-  };
+function randomSequence(seed) {
+  return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 }
 
-function clamp01(value) {
-  return Math.min(1, Math.max(0, value));
-}
-
-function smoothstep(value) {
-  const clamped = clamp01(value);
-  return clamped * clamped * (3 - 2 * clamped);
-}
-
-function createPetalGeometry(THREE, {
-  length = .46,
-  width = .15,
-  curl = .065,
-  twist = .018,
-  tipLift = .035,
-  thickness = .012,
-  segments = 8,
-  across = 4,
-  thin = false,
-} = {}) {
-  const positions = [];
-  const indices = [];
-  const row = across + 1;
-  const layerSize = (segments + 1) * row;
-
-  for (let layer = 0; layer < (thin ? 1 : 2); layer += 1) {
-    const side = layer ? -1 : 1;
-    for (let segment = 0; segment <= segments; segment += 1) {
-      const t = segment / segments;
-      const profile = Math.pow(Math.sin(Math.PI * Math.min(.82, t * .82)), .72);
-      for (let column = 0; column <= across; column += 1) {
-        const u = column / across * 2 - 1;
-        const halfWidth = .014 + width * profile * (.88 + t * .12);
-        positions.push(
-          u * halfWidth,
-          t * length - u * u * .055 * Math.pow(t, 4),
-          Math.sin(Math.PI * t) * curl
-            + u * u * .018 * profile
-            + u * twist * profile
-            + Math.pow(t, 3) * tipLift
-            + side * thickness * .5,
-        );
+// Paint each silhouette once. Petal widths, tilt and colour vary across the atlas.
+function makeFlowers() {
+  const rand = randomSequence(363);
+  const whites = ['#fffefa', '#f4f3ef', '#ececed', '#f6f5f2'];
+  const pastels = ['#c5e1dc', '#efcbd1', '#d6ccea', '#f3dac0'];
+  const offsets = [];
+  // Pack all resolutions together so adjacent draws can share a texture.
+  const sheet = document.createElement('canvas');
+  sheet.width = 8 * 144;
+  // Three bands: full flowers, the same flowers missing one petal, and that petal.
+  sheet.height = 3 * band;
+  const atlas = sheet.getContext('2d');
+  for (let i = 0; i < 48; i++) {
+    const sprite = document.createElement('canvas');
+    const size = sprite.width = sprite.height = 96;
+    const c = sprite.getContext('2d');
+    c.translate(size / 2, size / 2);
+    c.rotate(rand() * turn);
+    c.scale(1, .67 + .33 * rand());
+    const petals = i % 7 === 0 ? 6 : 5;
+    const width = .185 + rand() * .1;
+    const tint = i % 7 === 0 ? pastels[i % 4] : whites[i % 4];
+    const shade = c.createRadialGradient(0, 0, 0, 0, 0, 46);
+    shade.addColorStop(0, '#d5d3cf');
+    shade.addColorStop(.31, tint);
+    shade.addColorStop(.8, tint);
+    shade.addColorStop(1, '#fffaf6');
+    c.fillStyle = shade;
+    const x = i % 8 * 144, y = Math.floor(i / 8) * 96;
+    for (let j = 0; j < petals; j++) {
+      const w = width * (40 + 7 * rand());
+      const h = 38 + 9 * rand();
+      c.rotate(turn / petals + (rand() - .5) * .1);
+      const petal = new Path2D();
+      petal.moveTo(-3, 2);
+      petal.bezierCurveTo(-w * .9, -9, -1.65 * w, -h, -1, -h);
+      petal.bezierCurveTo(w * 1.4, -h, w, -12, 3, 2);
+      if (j === petals - 1) {
+        atlas.drawImage(sprite, x, y + band);
+        const transform = c.getTransform();
+        offsets.push({ x: -transform.c * h / 192, y: -transform.d * h / 192 });
+        atlas.setTransform(transform.a, transform.b, transform.c, transform.d,
+          x + 48, y + 48 + 2 * band);
+        atlas.fillStyle = shade;
+        // Reuse the exact curve, including its original tilt and width.
+        atlas.fill(petal);
+        atlas.resetTransform();
       }
+      c.fill(petal);
+    }
+    // Downsample in steps to keep distant petals smooth on 1x screens.
+    const levels = [sprite];
+    while (levels.at(-1).width > 6) {
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = levels.at(-1).width / 2;
+      tile.getContext('2d').drawImage(levels.at(-1), 0, 0, tile.width, tile.height);
+      levels.push(tile);
+    }
+    atlas.drawImage(sprite, x, y);
+    for (const tile of levels.slice(1)) {
+      atlas.drawImage(tile, x + 96, y + 96 - 2 * tile.width);
     }
   }
-
-  for (let segment = 0; segment < segments; segment += 1) {
-    for (let column = 0; column < across; column += 1) {
-      const a = segment * row + column;
-      const b = a + 1;
-      const c = a + row;
-      const d = c + 1;
-      indices.push(a, b, c, b, d, c);
-      if (!thin) indices.push(layerSize + a, layerSize + c, layerSize + b, layerSize + b, layerSize + c, layerSize + d);
-    }
-  }
-
-  if (!thin) {
-  const addSide = (topA, topB, bottomA, bottomB) => {
-    indices.push(topA, bottomA, topB, topB, bottomA, bottomB);
-  };
-  for (let segment = 0; segment < segments; segment += 1) {
-    const next = (segment + 1) * row;
-    addSide(segment * row, next, layerSize + segment * row, layerSize + next);
-    addSide(next + across, segment * row + across, layerSize + next + across, layerSize + segment * row + across);
-  }
-  for (let column = 0; column < across; column += 1) {
-    addSide(column + 1, column, layerSize + column + 1, layerSize + column);
-    const tip = segments * row;
-    addSide(tip + column, tip + column + 1, layerSize + tip + column, layerSize + tip + column + 1);
-  }
-
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  geometry.computeBoundingSphere();
-  return geometry;
+  return { sheet, offsets };
 }
 
-export async function initFlowerField({ reducedMotion = false } = {}) {
+const band = 6 * 96;
+
+// Travel is measured from the petal's centre, in the flower's rotated frame.
+// Integrating drag analytically keeps the same path on the way back.
+function drawPetal(ctx, sheet, p, size, angle, px, py, scale) {
+  const t = smooth(p.flight);
+  const drift = (1 - Math.exp(-2.2 * t)) / .89;
+  const flutter = Math.sin(t * 5 + p.phase) * Math.sin(t * Math.PI);
+  const wind = scale * (.55 + p.force * .88) * (.65 + p.size * .4);
+  const cos = Math.cos(angle), sin = Math.sin(angle);
+  const ox = p.pivot.x * size, oy = p.pivot.y * size;
+  const dx = (cos * ox - sin * oy), dy = (sin * ox + cos * oy);
+  const x = px + dx * (1 + drift * 3) + wind * (p.vx * drift + flutter * 26);
+  const y = py + dy * (1 + drift * 3) - wind * (p.liftSpeed * drift - 54 * t * t);
+  const rotation = angle + p.spin * t + flutter * .32;
+  const a = Math.cos(rotation), b = Math.sin(rotation);
+  const tilt = 1 - .52 * Math.sin(t * (3 + p.size)) ** 2;
+  ctx.globalAlpha *= 1 - smooth((t - .33) / .67);
+  ctx.setTransform(a * tilt, b * tilt, -b, a, x, y);
+  ctx.drawImage(sheet, p.sx, p.sy + 2 * band, 96, 96, -size / 2 - ox, -size / 2 - oy, size, size);
+}
+
+export function initFlowerField(motion) {
   const canvas = document.querySelector('#flowerField');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
   const hero = document.querySelector('.hero');
-  const stage = document.querySelector('.hero-stage');
-  if (!canvas || !hero || !stage) return;
+  const scene = canvas.parentElement;
+  const { sheet: flowers, offsets } = makeFlowers();
+  const lowPower = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
+  const sky = document.createElement('canvas');
+  const pointer = { x: 0, y: 0, active: false };
+  let width, height, ratio, unit, points, portrait;
+  let frame = 0, last = 0, time = 0, panX = 0, panY = 0, progress = 0;
+  let dirty = true;
+  let travel = 0, speed = 0;
 
-  const THREE = await import(THREE_URL);
-  const mobile = window.matchMedia('(max-width: 620px)').matches;
-  const tablet = window.matchMedia('(max-width: 900px)').matches;
-  const constrained = Boolean(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-  // A staggered grid provides a continuous meadow rather than scattered clusters.
-  const columns = mobile ? 22 : tablet ? 30 : constrained ? 32 : 40;
-  const rows = mobile || constrained ? 38 : 44;
-  const spacingX = mobile ? .89 : .91;
-  const spacingZ = 1.02;
-  const fieldLength = rows * spacingZ;
-  const flowerCount = columns * rows;
-  const maxPixelRatio = Math.min(window.devicePixelRatio || 1, mobile || constrained ? 1 : 1.25);
-  let pixelRatio = maxPixelRatio;
-
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: !mobile && !constrained,
-    powerPreference: 'high-performance',
-  });
-  renderer.setPixelRatio(pixelRatio);
-  renderer.setClearColor(0x100709, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x100709, mobile ? .065 : .053);
-  const camera = new THREE.PerspectiveCamera(mobile ? 51 : 44, 1, .1, 75);
-  const field = new THREE.Group();
-  field.position.y = mobile ? -1.12 : -.92;
-  scene.add(field);
-
-  scene.add(new THREE.HemisphereLight(0xffb7c5, 0x21070e, 1.45));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
-  keyLight.position.set(-6, 10, 8);
-  scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0xff456e, .72);
-  rimLight.position.set(8, 4, -12);
-  scene.add(rimLight);
-
-  const random = seededRandom(99173);
-  const flowers = [];
-  for (let index = 0; index < flowerCount; index += 1) {
-    const row = Math.floor(index / columns);
-    const col = index % columns;
-    const z = 18 - row * spacingZ + (random() - .5) * .54;
-    const x = (col - (columns - 1) / 2 + (row % 2 ? .5 : 0)) * spacingX + (random() - .5) * .48;
-    const scale = .78 + random() * .48;
-    const petals = Array.from({ length: PETALS_PER_FLOWER }, (_, petalIndex) => {
-      const angle = petalIndex / PETALS_PER_FLOWER * Math.PI * 2 + (random() - .5) * .09;
-      return {
-        angle,
-        scaleX: .9 + random() * .2,
-        scaleY: .9 + random() * .2,
-        tiltX: (random() - .5) * .09,
-        tiltY: (random() - .5) * .08,
-        phase: random() * Math.PI * 2,
-        detachStart: .06 + random() * .40,
-        detachDuration: .25 + random() * .17,
-        lift: 3.0 + random() * 4.0,
-        driftX: (random() - .5) * 4.2,
-        driftZ: (random() - .5) * 2.8,
-        spinX: (random() - .5) * 5.4,
-        spinY: (random() - .5) * 6.2,
-        spinZ: (random() - .5) * 4.8,
-        spinSpeed: .55 + random() * 1.2,
-        shade: .72 + random() * .25,
-        cool: (random() - .5) * .025,
-      };
-    });
-    flowers.push({
-      x,
-      z,
-      recycle: 0,
-      ground: Math.sin(x * .13) * .28
-        + Math.sin(z * .12 + x * .05) * .22
-        + (random() - .5) * .12,
-      scale,
-      height: 1.05 + random() * 1.32,
-      phase: random() * Math.PI * 2,
-      leanX: (random() - .5) * .16,
-      leanZ: (random() - .5) * .08,
-      turn: (random() - .5) * .82,
-      tiltX: (random() - .5) * .24,
-      tiltY: (random() - .5) * .38,
-      leafSide: random() > .5 ? 1 : -1,
-      petals,
-    });
-  }
-  if (flowers.length !== flowerCount) throw new Error('Flower field generation did not complete.');
-
-  const petalGeometry = createPetalGeometry(THREE, { segments: mobile || constrained ? 4 : 5, across: 2 });
-  const farPetalGeometry = createPetalGeometry(THREE, { segments: 4, across: 2, thin: true });
-  const leafGeometry = createPetalGeometry(THREE, { length: .33, width: .082, curl: .025, twist: .018, tipLift: .012, thickness: .008, segments: 3, across: 2, thin: true });
-  const stemGeometry = new THREE.CylinderGeometry(.009, .012, 1, 5, 1, true);
-  const centerGeometry = new THREE.IcosahedronGeometry(.043, 0);
-  const petalMaterial = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: .54,
-    metalness: 0,
-    emissive: 0x400711,
-    emissiveIntensity: .34,
-    side: THREE.DoubleSide,
-  });
-  const centerMaterial = new THREE.MeshStandardMaterial({
-    color: 0xff8a9b,
-    roughness: .32,
-    emissive: 0xa92544,
-    emissiveIntensity: 1.15,
-  });
-  const stemMaterial = new THREE.MeshStandardMaterial({
-    color: 0x58202c,
-    roughness: .92,
-    emissive: 0x18070c,
-    emissiveIntensity: .18,
-  });
-  const leafMaterial = new THREE.MeshStandardMaterial({
-    color: 0x702637,
-    roughness: .82,
-    emissive: 0x210910,
-    emissiveIntensity: .2,
-    side: THREE.DoubleSide,
-  });
-
-  const petals = new THREE.InstancedMesh(petalGeometry, petalMaterial, flowerCount * PETALS_PER_FLOWER);
-  const farPetals = new THREE.InstancedMesh(farPetalGeometry, petalMaterial, flowerCount * PETALS_PER_FLOWER);
-  const centers = new THREE.InstancedMesh(centerGeometry, centerMaterial, flowerCount);
-  const stems = new THREE.InstancedMesh(stemGeometry, stemMaterial, flowerCount * 2);
-  const leaves = new THREE.InstancedMesh(leafGeometry, leafMaterial, flowerCount * 2);
-  const meshes = [petals, farPetals, centers, stems, leaves];
-  meshes.forEach((mesh) => {
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    mesh.frustumCulled = false;
-  });
-
-  // Colors belong to each flower, while instance slots are packed by visibility.
-  for (const flower of flowers) {
-    for (const petal of flower.petals) {
-      petal.r = Math.min(1, petal.shade * .85 + .08);
-      petal.g = petal.shade * (.035 + petal.cool * .25);
-      petal.b = petal.shade * (.09 + petal.cool * .45);
-      petal.radialX = -Math.sin(petal.angle) * .24;
-      petal.radialY = Math.cos(petal.angle) * .16;
-    }
-  }
-  for (const mesh of [petals, farPetals]) {
-    mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(flowerCount * PETALS_PER_FLOWER * 3), 3);
-    mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
-  }
-  field.add(stems, leaves, petals, farPetals, centers);
-
-  const dummy = new THREE.Object3D();
-  const up = new THREE.Vector3(0, 1, 0);
-  const stemDirection = new THREE.Vector3();
-  function setMatrix(mesh, index, x, y, z, rotationX, rotationY, rotationZ, scaleX, scaleY, scaleZ) {
-    dummy.position.set(x, y, z);
-    dummy.rotation.set(rotationX, rotationY, rotationZ);
-    dummy.scale.set(scaleX, scaleY, scaleZ);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(index, dummy.matrix);
-  }
-
-  function setStem(index, startX, startY, startZ, endX, endY, endZ, radius) {
-    stemDirection.set(endX - startX, endY - startY, endZ - startZ);
-    const length = stemDirection.length();
-    dummy.position.set((startX + endX) * .5, (startY + endY) * .5, (startZ + endZ) * .5);
-    dummy.quaternion.setFromUnitVectors(up, stemDirection.normalize());
-    dummy.scale.set(radius, length, radius);
-    dummy.updateMatrix();
-    stems.setMatrixAt(index, dummy.matrix);
-  }
-
-  function recycleFlower(flower, index, cameraZ) {
-    if (flower.z <= cameraZ + 5) return;
-    flower.z -= fieldLength;
-    flower.recycle += 1;
-    const hash = Math.sin((index + 1) * 12.9898 + flower.recycle * 78.233) * 43758.5453;
-    // Keep every column occupied after recycling; no random empty lanes.
-    flower.ground = Math.sin(flower.x * .13) * .28
-      + Math.sin(flower.z * .12 + flower.x * .05) * .22
-      + Math.sin(hash) * .06;
-    flower.phase += 2.399;
-  }
-
-  function updateField(elapsed, scrollProgress, cameraZ, cameraX) {
-    const halfView = Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
-    const visibilityMargin = scrollProgress > .01 ? 6 : 2.6;
-    let active = 0;
-    let nearCount = 0;
-    let farCount = 0;
-    for (let flowerIndex = 0; flowerIndex < flowers.length; flowerIndex++) {
-      const flower = flowers[flowerIndex];
-      recycleFlower(flower, flowerIndex, cameraZ);
-      const distance = cameraZ - flower.z;
-      if (distance < -visibilityMargin || Math.abs(flower.x - cameraX) >= Math.max(0, distance) * halfView + visibilityMargin) continue;
-      const slot = active++;
-      // Small distant flowers retain their silhouette without closed-volume geometry.
-      const far = distance > 18;
-      const petalMesh = far ? farPetals : petals;
-      const wind = Math.sin(elapsed * .72 + flower.phase) * .68
-        + Math.sin(elapsed * 1.17 + flower.phase * 1.63) * .32;
-      const gust = Math.sin(elapsed * .19 + flower.z * .06) * .5 + .5;
-      const bendX = flower.leanX + wind * (.055 + gust * .025);
-      const bendZ = flower.leanZ + Math.cos(elapsed * .58 + flower.phase) * .025;
-      const midX = flower.x + bendX * flower.height * .19;
-      const midY = flower.ground + flower.height * .52;
-      const midZ = flower.z + bendZ * flower.height * .18;
-      const topX = flower.x + bendX * flower.height;
-      const topY = flower.ground + flower.height;
-      const topZ = flower.z + bendZ * flower.height;
-      const radius = .72 + flower.scale * .3;
-
-      setStem(slot * 2, flower.x, flower.ground, flower.z, midX, midY, midZ, radius);
-      setStem(slot * 2 + 1, midX, midY, midZ, topX, topY, topZ, radius * .82);
-      setMatrix(
-        centers, slot,
-        topX, topY, topZ + .025,
-        flower.tiltX, flower.tiltY, flower.turn,
-        flower.scale, flower.scale, flower.scale,
-      );
-
-      for (const petal of flower.petals) {
-        const release = smoothstep((scrollProgress - petal.detachStart) / (petal.detachDuration + .09));
-        const flutter = Math.sin(elapsed * 1.9 + petal.phase) * .018;
-        const instanceIndex = far ? farCount++ : nearCount++;
-        petalMesh.instanceColor.setXYZ(instanceIndex, petal.r, petal.g, petal.b);
-        if (release === 0) {
-          setMatrix(petalMesh, instanceIndex, topX, topY, topZ,
-            flower.tiltX + petal.tiltX + flutter, flower.tiltY + petal.tiltY,
-            flower.turn + petal.angle + wind * .035,
-            flower.scale * petal.scaleX * (1 + flutter),
-            flower.scale * petal.scaleY * (1 - flutter * .45), flower.scale);
-          continue;
-        }
-        const flight = release * release;
-        const orbit = elapsed * petal.spinSpeed + petal.phase;
-        const radialX = petal.radialX * release;
-        const radialY = petal.radialY * release;
-        setMatrix(
-          petalMesh, instanceIndex,
-          topX + radialX + petal.driftX * flight + Math.sin(orbit) * .18 * release,
-          topY + radialY + petal.lift * flight + Math.sin(orbit * .73) * .24 * release,
-          topZ + petal.driftZ * flight + Math.cos(orbit * .61) * .2 * release,
-          flower.tiltX + petal.tiltX + flutter + petal.spinX * flight + Math.sin(orbit) * .32 * release,
-          flower.tiltY + petal.tiltY + petal.spinY * flight + Math.cos(orbit * .82) * .42 * release,
-          flower.turn + petal.angle + wind * .035 + petal.spinZ * flight + Math.sin(orbit * .67) * .35 * release,
-          flower.scale * petal.scaleX * (1 + flutter),
-          flower.scale * petal.scaleY * (1 - flutter * .45),
-          flower.scale,
-        );
-      }
-
-      for (let leafIndex = 0; leafIndex < 2; leafIndex += 1) {
-        const fraction = leafIndex ? .58 : .34;
-        const side = leafIndex ? -flower.leafSide : flower.leafSide;
-        const leafScale = flower.scale * (leafIndex ? .74 : .62);
-        setMatrix(
-          leaves, slot * 2 + leafIndex,
-          flower.x + (topX - flower.x) * fraction,
-          flower.ground + flower.height * fraction,
-          flower.z + (topZ - flower.z) * fraction + .012,
-          flower.tiltX * .35,
-          flower.tiltY * .28,
-          side * (1.02 + wind * .045) - bendX * .4,
-          leafScale, leafScale, leafScale,
-        );
-      }
-    }
-    petals.count = nearCount;
-    farPetals.count = farCount;
-    centers.count = active;
-    stems.count = active * 2;
-    leaves.count = active * 2;
-    for (const mesh of meshes) {
-      if (!mesh.count) continue;
-      mesh.instanceMatrix.clearUpdateRanges();
-      mesh.instanceMatrix.addUpdateRange(0, mesh.count * 16);
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) {
-        mesh.instanceColor.clearUpdateRanges();
-        mesh.instanceColor.addUpdateRange(0, mesh.count * 3);
-        mesh.instanceColor.needsUpdate = true;
-      }
-    }
-  }
-
-  const pointer = { x: 0, y: 0 };
-  const pointerTarget = { x: 0, y: 0 };
-  stage.addEventListener('pointermove', (event) => {
-    if (reducedMotion) return;
-    const rect = stage.getBoundingClientRect();
-    pointerTarget.x = (event.clientX - rect.left) / rect.width - .5;
-    pointerTarget.y = (event.clientY - rect.top) / rect.height - .5;
-  }, { passive: true });
-  stage.addEventListener('pointerleave', () => {
-    pointerTarget.x = 0;
-    pointerTarget.y = 0;
-  });
+  const range = 7;
 
   function resize() {
-    const { clientWidth: width, clientHeight: height } = stage;
-    if (!width || !height) return;
-    const budget = mobile || constrained ? 1_000_000 : 2_500_000;
-    const effective = Math.min(pixelRatio, Math.sqrt(budget / (width * height)));
-    if (renderer.getPixelRatio() !== effective) renderer.setPixelRatio(effective);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    width = scene.clientWidth;
+    height = scene.clientHeight;
+    portrait = width / height < .94;
+    const budget = lowPower || portrait ? 1300000 : 2800000;
+    ratio = Math.min(devicePixelRatio, 2, Math.sqrt(budget / (width * height)));
+    canvas.width = sky.width = Math.round(width * ratio);
+    canvas.height = sky.height = Math.round(height * ratio);
+    unit = Math.min(width / (portrait ? 505 : 1110), height / 560);
+    const rand = randomSequence(10988);
+    const bg = sky.getContext('2d');
+    bg.scale(ratio, ratio);
+    const light = bg.createRadialGradient(width * .46, height * .48, 0, width * .46, height * .48, width * .62);
+    light.addColorStop(0, '#101015');
+    light.addColorStop(.62, '#060609');
+    light.addColorStop(1, '#030305');
+    bg.fillStyle = light;
+    bg.fillRect(0, 0, width, height);
+    bg.fillStyle = '#f7f6f4';
+    for (let i = 0; i < (portrait ? 185 : 490); i++) {
+      bg.globalAlpha = .1 + rand() ** 3 * .7;
+      bg.beginPath();
+      bg.arc(rand() * width, rand() * height * .55, (.28 + rand() ** 5 * .82) * unit, 0, turn);
+      bg.fill();
+    }
+    // Cache the receding ridge. The nearer flowers move independently in front.
+    const horizon = portrait ? .51 : .465;
+    const density = .78 * (lowPower ? .7 : 1);
+    for (let i = 0; i < (portrait ? 2800 : 8600) * density; i++) {
+      const u = rand() - .5;
+      const bank = Math.pow(Math.abs(u + .055), 1.65) * (portrait ? .41 : .67);
+      const depth = rand();
+      const v = horizon - bank + .01 * Math.sin(u * 15) + .125 * depth + (rand() - .5) * .075;
+      const center = u / (portrait ? .53 : .38);
+      const shade = .24 + .76 * smooth(center * center);
+      const size = (1 + depth * 4) * unit * (.65 + rand() * .8);
+      bg.globalAlpha = shade * smooth(depth * 2.8) * smooth((1 - depth) * 2.5) * (.44 + .55 * rand());
+      bg.drawImage(flowers, i % 8 * 144 + 96, 84, 6, 6, (u + .5) * width, v * height, size, size);
+    }
+    const count = (portrait ? 1290 : 2860) * density;
+    const wind = randomSequence(897);
+    // At most one detachable petal per flower. No particles or timers are
+    // allocated during scroll, even when the user repeatedly changes direction.
+    points = Array.from({ length: count }, (_, i) => ({
+      u: rand() * 1.18 - .59, z: rand() * range, phase: rand() * turn,
+      size: .54 + rand() * .74, lift: rand() - .5,
+      opacity: .48 + rand() * .5, sx: i % 8 * 144, sy: Math.floor(i % 48 / 8) * 96,
+      dx: 0, dy: 0, pivot: offsets[i % offsets.length],
+      release: .012 + wind() ** 1.3 * .71, resistance: wind(),
+      vx: (wind() - .5) * 235, liftSpeed: 90 + wind() * 165,
+      spin: (wind() - .5) * 6.4, duration: .85 + wind() * .78,
+      force: 0, flight: 0
+    }));
+    dirty = true;
+    schedule();
   }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  let animationId = null;
-  let lastTime;
-  let elapsed = 0;
-  let flightDistance = 0;
-  let inView = true;
-  let contextLost = false;
-  let frameAverage = 0;
-  let sampleCount = 0;
-  let lastQualityChange = -Infinity;
-  function shouldAnimate() {
-    return !reducedMotion && inView && !document.hidden && !contextLost && Number(hero.dataset.progress || 0) < .999;
-  }
-  function stop() {
-    if (animationId !== null) cancelAnimationFrame(animationId);
-    animationId = null;
-    lastTime = undefined;
-    sampleCount = 0;
-    frameAverage = 0;
-  }
-  function start() {
-    if (animationId === null && shouldAnimate()) animationId = requestAnimationFrame(render);
-  }
-  function render(time = 0) {
-    animationId = null;
-    if (contextLost) return;
-    // Frame-rate independent movement, with a cap to avoid jumps after stalls.
-    const frameMs = lastTime === undefined ? 0 : Math.max(0, time - lastTime);
-    const delta = Math.min(.05, frameMs * .001);
-    lastTime = time;
-    if (frameMs > 0 && frameMs < 250 && !reducedMotion) {
-      frameAverage = sampleCount ? frameAverage * .95 + frameMs * .05 : frameMs;
-      sampleCount++;
-      if (sampleCount >= 100 && time - lastQualityChange > 4000) {
-        const nextRatio = frameAverage > 24 ? Math.max(.65, pixelRatio * .85)
-          : frameAverage < 17.5 ? Math.min(maxPixelRatio, pixelRatio + .08) : pixelRatio;
-        if (Math.abs(nextRatio - pixelRatio) > .01) {
-          pixelRatio = nextRatio;
-          resize();
-          lastQualityChange = time;
-          sampleCount = 0;
+  function paint(dt, previous) {
+    ctx.resetTransform();
+    ctx.globalAlpha = 1;
+    const disperse = motion.matches ? 0 : smooth(travel);
+    const stretch = .12 * disperse;
+    ctx.drawImage(sky, -canvas.width * stretch, -canvas.height * stretch,
+      canvas.width * (1 + stretch * 2), canvas.height * (1 + stretch));
+    const ease = 1 - Math.exp(-dt * 5);
+    panX += ((pointer.active ? pointer.x / width - .5 : 0) - panX) * ease;
+    panY += ((pointer.active ? pointer.y / height - .5 : 0) - panY) * ease;
+    const reach = Math.min(165, width * .16);
+    const depthOffset = (time * .108 + disperse * .36) % range;
+    const horizon = portrait ? .51 : .465;
+    const interaction = pointer.active && !motion.matches;
+    const scale = unit * ratio;
+    for (const p of points) {
+      // Project a recirculating strip of flowers through a rolling valley.
+      const distance = p.z - depthOffset + (p.z < depthOffset ? range : 0);
+      const near = 1 / (distance + .74);
+      if (p.force && (motion.matches || near < .24 || progress === 1)) {
+        p.flight = p.force = 0;
+      }
+      if (p.force) {
+        if (travel < p.release) {
+          p.flight = Math.max(0, p.flight - dt * 2.25 / p.duration);
+          if (!p.flight) p.force = 0;
+        } else {
+          p.flight = Math.min(1, p.flight + dt * (.88 + p.force * .48) / p.duration);
         }
       }
+      const u = p.u * (1 + near * .28 + disperse * near * .65);
+      if (Math.abs(u) > .64) continue;
+      const bank = Math.pow(Math.abs(u + .055), 1.65) * (portrait ? .41 : .67);
+      const wave = .019 * Math.sin(u * 10 + distance * .25 + time * .035);
+      const v = horizon - bank * (1 - near * .68) + wave
+        + near * (.54 + p.lift * .26) + p.lift * .085;
+      let y = v * height - panY * 26 * near - disperse * height * (.05 + p.size * near * .4);
+      if (y < -90 || y > height + 110) continue;
+      let x = width * (.5 + u) - panX * 50 * near;
+      const sway = Math.sin(time * .62 + p.phase + u * 4);
+      x += unit * near * sway * 7;
+      y += unit * near * Math.cos(time * .5 + p.phase) * 3;
+      const dx = x - pointer.x, dy = y - pointer.y;
+      const force = interaction ? clamp(1 - (dx * dx + dy * dy) / (reach * reach)) ** 2 * (1 + near * 2.8) : 0;
+      p.dx += (dx * force - p.dx) * ease;
+      p.dy += (dy * force - p.dy) * ease;
+      x += p.dx;
+      y += p.dy;
+      const size = near * p.size * (35 + 9 * smooth(1 - near * 2)) * scale;
+      const center = (x / width - .5) / (portrait ? .53 : .38);
+      const line = (y / height - .55) / (portrait ? .2 : .17);
+      const underText = (y / height - (portrait ? .55 : .535)) / (portrait ? .11 : .125);
+      const shade = .14 + .86 * smooth(center * center + underText * underText);
+      const sizeFade = smooth((y / height - .21) / .16);
+      const rim = smooth((Math.abs(center) - .82) * 2.4);
+      const clearance = .25 + .75 * smooth(line * line * .36 + rim + Math.max(0, y / height - .5) * 5);
+      const light = Math.min(1, p.opacity * (1.07 + .45 * smooth((.5 - near) * 4)));
+      const fade = sizeFade * smooth((range - distance) / 2.4) * smooth(distance * 5);
+      const alpha = light * Math.min(shade, clearance) * fade;
+      if (alpha < .018) continue;
+      const px = x * ratio, py = y * ratio;
+      if (!motion.matches && progress < 1 && p.flight === 0 && previous < p.release && travel >= p.release &&
+          near > .32 && size > 12 * scale && alpha > .23 && p.resistance < .23 + speed * .4) {
+        p.force = .08 + speed;
+      }
+      const tile = size < 7 ? 6 : size < 14 ? 12 : size < 27 ? 24 : size < 55 ? 48 : 96;
+      const sx = tile === 96 ? p.sx : p.sx + 96;
+      const sy = tile === 96 ? p.sy : p.sy + 96 - 2 * tile;
+      ctx.globalAlpha = alpha;
+      if (near < .21) {
+        ctx.drawImage(flowers, sx, sy, tile, tile, px - size / 2, py - size / 2, size, size);
+        continue;
+      }
+      const angle = sway * .26 + time * .035 * Math.sin(p.phase) + p.dx * .009;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      ctx.setTransform(cos, sin, -sin, cos, px, py);
+      if (near > .25) {
+        ctx.fillStyle = p.phase < 3 ? '#223630' : '#30372b';
+        ctx.beginPath();
+        ctx.ellipse(Math.sin(p.phase) * size * .5, size * .8, size * .078, size * .29, p.phase, 0, turn);
+        ctx.fill();
+      }
+      if (p.flight > 0) {
+        ctx.drawImage(flowers, p.sx, p.sy + band, 96, 96, -size / 2, -size / 2, size, size);
+        if (p.flight < 1) drawPetal(ctx, flowers, p, size, angle, px, py, scale);
+      } else {
+        ctx.drawImage(flowers, sx, sy, tile, tile, -size / 2, -size / 2, size, size);
+      }
+      ctx.resetTransform();
     }
-    if (inView && !reducedMotion) {
-      elapsed += delta;
-      flightDistance += delta * FORWARD_SPEED;
-    }
-    const pointerEase = 1 - Math.exp(-delta * 3.2);
-    pointer.x += (pointerTarget.x - pointer.x) * pointerEase;
-    pointer.y += (pointerTarget.y - pointer.y) * pointerEase;
-    const scrollProgress = clamp01(Number(hero.dataset.progress || 0));
-    const cameraZ = 14 - flightDistance;
-    const pathX = Math.sin(flightDistance * .035) * .38;
-    camera.position.set(
-      pathX + pointer.x * .50,
-      4.05 - smoothstep(scrollProgress) * 3.20 - pointer.y * .09,
-      cameraZ,
-    );
-    camera.lookAt(
-      pathX * .22 + pointer.x * .15,
-      1.15 - scrollProgress * .45,
-      cameraZ - 25,
-    );
-    // Update every rendered frame, not at a separate 28–36 ms cadence.
-    updateField(elapsed, scrollProgress, cameraZ, camera.position.x);
-    renderer.render(scene, camera);
-    if (shouldAnimate()) start(); else stop();
+    dirty = false;
   }
 
-  stage.addEventListener('fieldvisibilitychange', () => {
-    if (shouldAnimate()) start(); else stop();
-  });
-
-  // Keep the expensive field paused when outside the viewport or in a hidden tab.
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) start(); else stop();
-    }).observe(stage);
+  function render(now) {
+    frame = 0;
+    const dt = last ? Math.min((now - last) / 1000, .05) : 0;
+    last = now;
+    const next = clamp(scrollY / height);
+    const previous = travel;
+    // Filter wheel ticks and touch deltas in viewport heights per second.
+    // Only the canvas lags slightly behind the browser's native scrolling.
+    const velocity = dt ? Math.max(0, next - progress) / (dt * 1.65) : 0;
+    speed += (velocity - speed) * (1 - Math.exp(-dt * (velocity > speed ? 24 : 5)));
+    speed = dt ? clamp(speed) : 0;
+    travel = !dt || motion.matches || next === 1 ? next : travel + (next - travel) * (1 - Math.exp(-dt * 11));
+    if (Math.abs(travel - next) < .0001) travel = next;
+    if (next !== progress) {
+      if (next === 1) dirty = true;
+      progress = next;
+      scene.style.opacity = 1 - .935 * smooth(progress / .93);
+      // Fade just behind the incoming title, including in the static motion mode.
+      const veil = smooth(progress / .18) * (1 - smooth((progress - .68) / .32));
+      scene.style.setProperty('--veil', veil);
+      scene.style.setProperty('--edge', (Math.max(0, .735 - progress) * 100) + '%');
+      if (!motion.matches) {
+        hero.style.setProperty('--shift', (progress * height * .31) + 'px');
+        hero.style.setProperty('--fade', 1 - smooth((progress - .065) / .33));
+      }
+    }
+    const moving = !motion.matches && progress < 1;
+    if (moving) time += dt;
+    if (dirty || moving) paint(dt, previous);
+    if (moving) schedule();
+    else last = 0;
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop(); else start();
-  });
-  window.addEventListener('resize', () => {
-    if (reducedMotion && !contextLost) render(performance.now());
+  function schedule() {
+    if (!frame && !document.hidden) frame = requestAnimationFrame(render);
+  }
+  hero.addEventListener('pointermove', e => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = e.pointerType !== 'touch';
   }, { passive: true });
-  const fallback = document.querySelector('#flowerFallback');
-  canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault();
-    contextLost = true;
-    stop();
-    canvas.classList.remove('ready');
-    fallback?.classList.remove('hidden');
+  hero.addEventListener('pointerleave', () => { pointer.active = false; });
+  motion.addEventListener('change', () => {
+    last = 0;
+    progress = -1;
+    dirty = true;
+    schedule();
   });
-  canvas.addEventListener('webglcontextrestored', () => {
-    contextLost = false;
-    lastTime = undefined;
-    render(performance.now());
-    canvas.classList.add('ready');
-    fallback?.classList.add('hidden');
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    } else schedule();
   });
-  render(performance.now());
-  canvas.classList.add('ready');
-  fallback?.classList.add('hidden');
+  canvas.addEventListener('contextrestored', resize);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
 }
