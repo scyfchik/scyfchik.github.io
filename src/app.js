@@ -1,5 +1,5 @@
 import { initShowcase } from './showcase.js?v=13';
-import { initFlowerField } from './flowerField.js?v=14';
+import { initFlowerField } from './flowerField.js?v=15';
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -15,8 +15,19 @@ function initNavigation() {
     header.classList.toggle('expanded', open);
   }
   menu.addEventListener('click', () => expand(!header.classList.contains('expanded')));
+  let lastJump = -Infinity;
   document.addEventListener('click', e => {
     if (!menu.contains(e.target)) expand(false);
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    // Overlapping native smooth scrolls can finish on the previous anchor in Chromium.
+    // Let the browser update focus and history, then confirm the final destination.
+    if (!motion.matches && e.timeStamp - lastJump < 1000) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.hash === link.hash) document.getElementById(link.hash.slice(1))?.scrollIntoView();
+      }));
+    }
+    lastJump = e.timeStamp;
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && header.classList.contains('expanded')) {

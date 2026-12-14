@@ -74,11 +74,6 @@ nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse at center,#1c1c22,transparent 70%);
 }
-.landscape::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(transparent, #080809f0 32%);
-  opacity: var(--veil,0); transform: translateY(var(--edge,100%));
-}
 #flowerField { width: 100%; height: 100% }
 .hero { height: 100vh; height: 100svh; display: grid; place-items: center; overflow: clip; text-align: center }
 .hero-copy { transform: translateY(var(--shift,0px)); opacity: var(--fade,1); padding-top: 2.4vh }
