@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 // The served files keep the same relative URLs at the repository root and in dist.
 const files = [
-  'index.html', 'favicon.svg', 'og-crimson-type.jpg', 'assets', 'styles', 'data',
+  'index.html', 'favicon.svg', 'og-lunyxzz-flowers.jpg', 'assets', 'styles', 'data',
   'src/app.js', 'src/flowerField.js', 'src/showcase.js'
 ];
 await mkdir('dist/src', { recursive: true });
